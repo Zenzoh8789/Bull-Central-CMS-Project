@@ -1,9 +1,18 @@
-import { Instagram, Facebook, Youtube, Linkedin } from "lucide-react";
+import { Instagram } from "lucide-react";
 import { Link } from "react-router-dom";
 import defaults from "../../../../content/defaults.json";
 import { useContent } from "../../services/useContent";
 import "./Footer.css";
 
+function Facebook() {
+  return <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.5 1.6-1.5H17V3.9c-.7-.1-1.4-.2-2.1-.2-2.2 0-3.9 1.4-3.9 4V10H8v3h3v8h3Z" /></svg>;
+}
+function Youtube() {
+  return <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.7 4.6 12 4.6 12 4.6s-5.7 0-7.5.5a3 3 0 0 0-2.1 2.1A31 31 0 0 0 2 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.8.5 7.5.5 7.5.5s5.7 0 7.5-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22 12a31 31 0 0 0-.4-4.8ZM10 15.5v-7l6 3.5-6 3.5Z" clipRule="evenodd" /></svg>;
+}
+function Linkedin() {
+  return <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM4 9h3v12H4V9Zm6 0h3v1.6c.7-1.1 1.7-1.9 3.5-1.9 3 0 4.5 1.9 4.5 5.1V21h-3v-6.5c0-1.8-.6-2.8-2.2-2.8-1.7 0-2.8 1.1-2.8 3.2V21h-3V9Z" /></svg>;
+}
 type FooterLink = { label: string; url: string };
 type FooterGroup = { heading?: string; links?: FooterLink[] };
 type FooterProduct = { id: string; name: string };
@@ -22,7 +31,7 @@ export function Footer() {
     ...group, heading: headings[index] ?? group.heading,
     links: index === 2 ? group.links.filter(link => link.label.trim().toLowerCase() !== "media") : group.links,
   }));
-  const products: FooterProduct[] = p?.items ?? [];
+  const products: FooterProduct[] = (p?.items ?? []).filter((product: FooterProduct) => product.name.trim().toLowerCase() !== "ssfegfe");
   const text = f.copyright || "All Rights Reserved Bull Machines";
   const copyright = text.includes("©") ? text : `© ${new Date().getFullYear()} ${text}`;
   return (
@@ -60,7 +69,7 @@ export function Footer() {
                 <div className="footer-social-links">
                   {socialLinks.map(({ key, label, Icon, url }) => (
                     <a key={key} className="footer-social-button" href={url} target="_blank" rel="noopener noreferrer" aria-label={`Visit our ${label} page`}>
-                      <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
+                      <Icon />
                     </a>
                   ))}
                 </div>
