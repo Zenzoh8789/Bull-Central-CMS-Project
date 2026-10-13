@@ -64,7 +64,7 @@ export function Statistics() {
     <div className="statistics" aria-label="BULL statistics">
       {s.items.slice(0, 5).map((v: any, i: number) => (
         <div className="stat" key={i}>
-          <img src={v.image} alt="" />
+          <img src={`/Asset/Images/Details/globalSprite${i + 1}.png`} alt="" />
           <div>
             <AnimatedCount value={v.value} />
             <span>{v.label}</span>

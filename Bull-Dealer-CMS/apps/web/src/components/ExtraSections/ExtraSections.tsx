@@ -2,11 +2,11 @@ import { useContent } from "../../services/useContent";
 import "./ExtraSections.css";
 export function Service() {
   const { service: s } = useContent();
-  if (!s.enabled) return null;
+  if (!s.enabled || !s.image) return null;
   return (
     <section id="customers" className="service-section">
       <h2 className="sr-only">{s.heading}</h2>
-      <img src={s.image} alt={s.alt} loading="lazy" />
+      <img src={s.image || undefined} alt={s.alt} loading="lazy" />
     </section>
   );
 }
@@ -19,7 +19,7 @@ export function Gallery() {
       <div className="gallery-grid">
         {g.items.map((v: any, i: number) => (
           <figure key={i}>
-            <img src={v.image} alt={v.alt} loading="lazy" />
+            <img src={v.image || undefined} alt={v.alt} loading="lazy" />
             <figcaption>{v.caption}</figcaption>
           </figure>
         ))}

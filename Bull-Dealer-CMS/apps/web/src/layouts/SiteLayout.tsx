@@ -11,7 +11,8 @@ import "./SiteLayout.css";
 export function SiteLayout() {
   const enquiryOpen = useAppSelector((s) => s.ui.enquiryOpen);
   const { data, isLoading, isError, refetch } = useSiteQuery(undefined, {
-    pollingInterval: 10000,
+    pollingInterval: 60000,
+    skipPollingIfUnfocused: true,
     refetchOnFocus: true,
     refetchOnReconnect: true,
   });

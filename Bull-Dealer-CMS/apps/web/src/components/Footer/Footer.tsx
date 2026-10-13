@@ -73,7 +73,7 @@ export function Footer() {
         <div className="footer-container">
           <div className="footer-bottom-inner">
             <span className="footer-copyright">{copyright}</span>
-            {f.image && <img className="footer-logo" src={f.image} alt={"Bull Machines"} loading="lazy" />}
+            <img className="footer-logo" src="/Asset/Images/default/bull-logo.png" alt="BULL Machines" loading="lazy" />
           </div>
         </div>
       </div>

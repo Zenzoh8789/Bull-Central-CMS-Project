@@ -18,7 +18,7 @@ export function ArticleContent({
       {image && (
         <img
           className="news-detail-image"
-          src={image}
+          src={image || undefined}
           alt={title}
           decoding="async"
         />

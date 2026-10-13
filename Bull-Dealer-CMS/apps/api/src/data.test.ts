@@ -10,7 +10,7 @@ test("normalises host casing and ports without accepting suffix lookalikes", () 
     "bulltaraautohub.com",
   );
 });
-test("catalogue has stable distinct IDs and local equipment assets", () => {
+test("catalogue retains stable IDs without deleted bundled image fallbacks", () => {
   assert.equal(new Set(products.map((p) => p.id)).size, products.length);
-  for (const p of products) assert.match(p.image, /^\/images\/.+\.png$/);
+  for (const p of products) { assert.equal(p.image, ""); assert.equal(p.menuImage, ""); }
 });

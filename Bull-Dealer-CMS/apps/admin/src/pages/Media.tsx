@@ -2,7 +2,8 @@ import { useState } from "react";
 import { useReadQuery, useWriteMutation, errorText } from "../services/api";
 import { Status } from "../components/Status";
 export function Media() {
-  const q = useReadQuery("media");
+  const [cursors, setCursors] = useState<number[]>([0]);
+  const q = useReadQuery(`media?limit=100&before=${cursors[cursors.length - 1]}`);
   const [write, { isLoading }] = useWriteMutation();
   const [message, setMessage] = useState("");
   return (
@@ -41,6 +42,7 @@ export function Media() {
       </form>
       <p role="status">{message}</p>
       <Status query={q} />
+      <div className="media-pagination"><button disabled={cursors.length === 1 || q.isFetching} onClick={() => setCursors(prev => prev.slice(0,-1))}>Previous</button><span>Page {cursors.length}</span><button disabled={q.isFetching || q.data?.length !== 100} onClick={() => setCursors(prev => [...prev, q.data[q.data.length - 1].id])}>Next</button></div>
       <div className="media-grid">
         {q.data?.map((m: any) => (
           <article className="panel" key={m.id}>

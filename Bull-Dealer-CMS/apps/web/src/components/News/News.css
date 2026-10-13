@@ -347,8 +347,8 @@
   }
 }
 
-.news-slide-dots { display: flex; justify-content: center; flex-wrap: wrap; padding-top: 14px; }
-.news-slide-dots button { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.news-slide-dots { display: flex; justify-content: center; flex-wrap: wrap; margin: 0; padding-top: 6px; }
+.news-slide-dots button { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .news-slide-dots span { width: 8px; height: 8px; border-radius: 50%; background: #d2d8d5; transition: background-color 200ms ease; }
 .news-slide-dots button[aria-current="true"] span { background: #81968e; }
 .news-slide-dots button:focus-visible { outline: 2px solid #fbb120; border-radius: 50%; }
@@ -368,3 +368,17 @@
  .news-carousel-controls button.next:not(:disabled):hover svg { transform: translateX(3px) scale(1.08); }
 }
 @media (prefers-reduced-motion: reduce) { .news-carousel-controls button svg { transition: none; transform: none !important; } }
+
+.news-carousel { touch-action: pan-y; }
+
+/* Match the existing testimonial dot appearance. */
+.news-slide-dots { align-items:center; gap:9px; margin-top:35px; padding-top:0; }
+.news-slide-dots button { width:9px; height:9px; margin:0; padding:0; border-radius:50%; transition:transform 200ms ease; }
+.news-slide-dots span { width:9px; height:9px; background:#d0d0d0; }
+.news-slide-dots button[aria-current="true"] { transform:scale(1.25); }
+.news-slide-dots button[aria-current="true"] span { background:#585858; }
+@media(max-width:599px) {
+  .news-slide-dots { gap:7px; }
+  .news-slide-dots button,.news-slide-dots span { width:8px; height:8px; }
+}
+@media(prefers-reduced-motion:reduce) { .news-slide-dots button,.news-slide-dots span { transition:none; } }

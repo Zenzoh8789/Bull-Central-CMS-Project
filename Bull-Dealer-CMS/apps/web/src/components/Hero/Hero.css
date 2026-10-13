@@ -5,7 +5,7 @@
 .banner-slides {
   position: relative;
   width: 100%;
-  aspect-ratio: 1900/790;
+  aspect-ratio: 1900 / 830;
   overflow: hidden;
   background: #d7e1e5;
 }

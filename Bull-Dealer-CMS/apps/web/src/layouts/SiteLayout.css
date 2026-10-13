@@ -2,3 +2,6 @@
   padding-top: var(--header-height);
   min-height: 50vh;
 }
+
+.home-page { padding-top:var(--header-height); }
+.home-page .banner { padding-top:0; }

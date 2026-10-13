@@ -1,9 +1,383 @@
-import { DealerAbout } from "../../components/DealerAbout/DealerAbout";
+import { DealerStateMap } from "../../components/DealerStateMap/DealerStateMap";
+import { useState } from "react";
+import {
+  MapPin,
+  Phone,
+  Mail,
+  ArrowUpRight,
+  Handshake,
+  Wrench,
+  Settings,
+  Landmark,
+  Tractor,
+  CalendarDays,
+  ArrowRight,
+} from "lucide-react";
+import { useContent } from "../../services/useContent";
+import { useDealerNetworkQuery, useSiteQuery } from "../../services/siteApi";
 import "./AboutPage.css";
-export function AboutPage() {
+
+function Stars({ rating }: { rating: number }) {
   return (
-    <div className="about-page route-page">
-      <DealerAbout />
+    <span
+      className="about-stars"
+      role="img"
+      aria-label={`${rating} out of 5 stars`}
+    >
+      <span aria-hidden="true">★★★★★</span>
+      <span
+        aria-hidden="true"
+        style={{ width: `${Math.max(0, Math.min(5, rating)) * 20}%` }}
+      >
+        ★★★★★
+      </span>
+    </span>
+  );
+}
+const external = { target: "_blank", rel: "noopener noreferrer" };
+export function AboutPage() {
+  const content = useContent();
+  const a = content.about;
+  const bull = content.aboutBullIndia;
+  const design = a?.design || {};
+  const { data: site } = useSiteQuery();
+  const network = useDealerNetworkQuery(undefined, {
+    skip: !a?.enabled || !a?.network?.enabled,
+  });
+  const [selected, setSelected] = useState<number | string | null>(null);
+  if (!a?.enabled) return null;
+  const journey = a.journey;
+  const services = a.services;
+  const reviews = a.reviews;
+  const locations = network.data || [];
+  const current = locations.find((d) => d.id === selected) || locations[0];
+  const serviceIcons = [Tractor, Settings, Wrench, Landmark];
+  return (
+    <div className="about-page">
+      <section className="about-hero about-editorial-hero">
+        <div className="about-width about-hero-inner">
+          <div className="about-hero-copy">
+            <span className="about-eyebrow">
+              {design.heroLabel === "ABOUT OUR DEALERSHIP"
+                ? `ABOUT ${site?.dealer.name || "OUR DEALERSHIP"}`
+                : design.heroLabel}
+            </span>
+            <h1>
+              {(() => {
+                const title = design.heroHeading || a.heading;
+                const word = design.highlightText;
+                const index = word ? title.indexOf(word) : -1;
+                return index < 0 ? (
+                  title
+                ) : (
+                  <>
+                    {title.slice(0, index)}
+                    
+                    <mark>{word}</mark>
+                    {title.slice(index + word.length)}
+                  </>
+                );
+              })()}
+            </h1>
+          </div>
+          <p>
+            {design.heroDescription ||
+              `Your BULL Machines channel partner${current?.state ? ` in ${current.state}` : ""}.`}
+          </p>
+        </div>
+        <img
+          className="about-editorial-image"
+          src="/Asset/Images/default/about-bull-banner.png"
+          alt="BULL backhoe loader at a construction site"
+        />
+      </section>
+      <section className="about-width about-story">
+        <div>
+          <span className="about-eyebrow">OUR STORY</span>
+          <h2>{design.storyHeading}</h2>
+          <p>{design.storyText || a.text}</p>
+        </div>
+        {(design.storyImage || a.image) && (
+          <img
+            src={design.storyImage || a.image}
+            alt={design.storyAlt || a.alt || a.heading}
+            loading="lazy"
+          />
+        )}
+      </section>
+      {journey?.enabled &&
+        (journey.stats.length > 0 ||
+          journey.highlights.length > 0 ||
+          journey.description) && (
+          <section className="about-section about-width">
+            <span className="about-eyebrow">OUR JOURNEY</span>
+            <h2>{journey.heading}</h2>
+            {journey.description && (
+              <p className="about-description">{journey.description}</p>
+            )}
+            {journey.stats.length > 0 && (
+              <div className="about-metrics">
+                {journey.stats.map((s: any, i: number) => (
+                  <div key={i}>
+                    <span className="about-metric-icon">
+                      {i === 0 ? <CalendarDays /> : <Tractor />}
+                    </span>
+                    <div>
+                      <span className="about-metric-label">{s.label}</span>
+                      <strong>{s.value}</strong>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+            {journey.highlights.length > 0 && (
+              <div className="about-highlights">
+                {journey.highlights.map((item: any, i: number) => (
+                  <div key={i}>
+                    <span className="about-icon">
+                      {i % 2 ? <Wrench /> : <Handshake />}
+                    </span>
+                    <div>
+                      <h3>{item.title}</h3>
+                      <p>{item.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
+      {services?.enabled && services.items.length > 0 && (
+        <section className="about-service-section">
+          <div className="about-width about-section">
+            <h2>{services.heading}</h2>
+            <div className="about-services">
+              {services.items.map((item: any, i: number) => {
+                const Icon = serviceIcons[i % serviceIcons.length];
+                return (
+                  <div key={i}>
+                    <span className="about-icon">
+                      <Icon />
+                    </span>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                    <ArrowRight
+                      className="about-service-arrow"
+                      aria-hidden="true"
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+      {bull?.enabled && (
+        <section className="about-bull">
+          <div className="about-width about-bull-inner">
+            {bull.image && (
+              <img
+                src={bull.image || undefined}
+                alt={bull.alt || "BULL construction equipment"}
+                loading="lazy"
+              />
+            )}
+            <div>
+              <span className="about-eyebrow">{design.equipmentLabel}</span>
+              <h2>{bull.heading}</h2>
+              <p>{bull.text}</p>
+              {bull.buttonUrl && (
+                <a className="about-button" href={bull.buttonUrl} {...external}>
+                  {bull.buttonLabel || "Explore BULL"}
+                  <ArrowUpRight size={18} />
+                </a>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+      {a.network?.enabled && (
+        <section className="about-width about-section about-network">
+          <div className="about-network-heading">
+            <div>
+              <span className="about-eyebrow">
+                {design.locationsLabel || a.network.heading}
+              </span>
+              <h2>{design.locationsHeading || "Our dealer locations"}</h2>
+              <p>{a.network.description || design.locationsDescription}</p>
+            </div>
+            {current?.state && (
+              <span className="about-state">
+                <MapPin size={18} />
+                {current.state}
+              </span>
+            )}
+          </div>
+          {network.isLoading && <p role="status">Loading dealer locations…</p>}
+          {network.isError && (
+            <p role="alert">
+              Dealer locations are unavailable.{" "}
+              <button
+                className="about-button"
+                onClick={() => network.refetch()}
+              >
+                Try again
+              </button>
+            </p>
+          )}
+          {locations.length > 0 && (
+            <div className="about-network-grid">
+              <div
+                className="about-locations"
+                aria-live="polite"
+                aria-atomic="true"
+              >
+                {(current ? [current] : []).map((d) => (
+                  <article
+                    key={d.id}
+                    className={`about-location${(d.dealerId === site?.dealer.id ? " is-current" : "") + (d.id === current?.id ? " is-selected" : "")}`}
+                  >
+                    {d.dealerId === site?.dealer.id && (
+                      <span className="about-current">
+                        {design.selectedLabel}
+                      </span>
+                    )}
+                    <h3>
+                      <MapPin size={22} />
+                      {d.name}
+                    </h3>
+                    {d.branchName && (
+                      <p className="about-branch-name">{d.branchName}</p>
+                    )}
+                    <p className="about-place">
+                      {[d.district, d.state].filter(Boolean).join(", ")}
+                    </p>
+                    {d.address && <p>{d.address}</p>}
+                    {d.phone && (
+                      <a href={`tel:${d.phone.replace(/[^+\d]/g, "")}`}>
+                        <Phone size={15} />
+                        {d.phone}
+                      </a>
+                    )}
+                    {d.email && (
+                      <a href={`mailto:${d.email}`}>
+                        <Mail size={15} />
+                        {d.email}
+                      </a>
+                    )}
+                    <div className="about-location-actions">
+                      {d.address && (
+                        <a
+                          href={
+                            d.directionsUrl &&
+                            d.directionsUrl !== "https://www.google.com/maps"
+                              ? d.directionsUrl
+                              : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([d.name, d.address, d.district, d.state].filter(Boolean).join(", "))}`
+                          }
+                          {...external}
+                          className="about-button"
+                        >
+                          {design.directionsLabel}
+                          <ArrowRight size={16} />
+                        </a>
+                      )}
+                      {(d.phone || d.email) && (
+                        <a
+                          className="about-contact-button"
+                          href={
+                            d.phone
+                              ? `tel:${d.phone.replace(/[^+\d]/g, "")}`
+                              : `mailto:${d.email}`
+                          }
+                        >
+                          {design.contactLabel}
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+              <DealerStateMap
+                locations={locations}
+                selected={current?.id}
+                onSelect={setSelected}
+              />
+            </div>
+          )}
+          {!network.isLoading && !network.isError && !locations.length && (
+            <p>No dealer locations available.</p>
+          )}
+        </section>
+      )}
+      {reviews?.enabled &&
+        (reviews.items.length > 0 ||
+          reviews.reviewUrl ||
+          reviews.viewAllUrl) && (
+          <section className="about-review-section">
+            <div className="about-width about-section">
+              <h2>{reviews.heading}</h2>
+              {reviews.rating > 0 && (
+                <div className="about-rating">
+                  <Stars rating={reviews.rating} />
+                  <strong>{reviews.rating.toFixed(1)}</strong>
+                </div>
+              )}
+              <div className="about-reviews">
+                {reviews.items.map((r: any, i: number) => (
+                  <article key={i}>
+                    <div>
+                      <h3>{r.name}</h3>
+                      <p>
+                        Posted on:{" "}
+                        <time dateTime={r.date}>
+                          {new Date(r.date + "T00:00:00").toLocaleDateString(
+                            "en-GB",
+                          )}
+                        </time>
+                      </p>
+                      <div className="about-rating">
+                        <span>Rated</span>
+                        <Stars rating={r.rating} />
+                        <span>{r.rating}</span>
+                      </div>
+                    </div>
+                    <p>{r.text}</p>
+                  </article>
+                ))}
+              </div>
+              <div className="about-review-actions">
+                {reviews.reviewUrl && (
+                  <a
+                    className="about-button"
+                    href={reviews.reviewUrl}
+                    {...external}
+                  >
+                    Submit a Review
+                    <ArrowUpRight size={18} />
+                  </a>
+                )}
+                {reviews.viewAllUrl && (
+                  <a href={reviews.viewAllUrl} {...external}>
+                    View All
+                  </a>
+                )}
+              </div>
+            </div>
+          </section>
+        )}
+      {design.ctaEnabled && (
+        <section className="about-cta">
+          <div className="about-width">
+            <h2>{design.ctaHeading}</h2>
+            {design.ctaButtonUrl && (
+              <a className="about-button" href={design.ctaButtonUrl}>
+                {design.ctaButtonLabel}
+                <ArrowRight size={18} />
+              </a>
+            )}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

@@ -13,6 +13,7 @@ import {
   Post,
   Put,
   Req,
+  Query,
   UploadedFile,
   UseGuards,
   UseInterceptors,
@@ -168,8 +169,8 @@ export class CmsController {
   ) {
     return this.cms.updateEnquiry(r.actor, id, b);
   }
-  @Get("media") media(@Req() r: any) {
-    return this.cms.media(r.actor);
+  @Get("media") media(@Req() r: any, @Query() query: any) {
+    return this.cms.media(r.actor, query);
   }
   @Post("media")
   @UseInterceptors(
@@ -201,11 +202,13 @@ export class CmsController {
       extension = "pdf";
       mime = "application/pdf";
     } else throw new BadRequestException("Unsupported file content");
+    const requestedDealer = r.body?.dealerId ? Number(r.body.dealerId) : null;
+    const dealerId = await this.cms.mediaOwner(r.actor, requestedDealer);
     const stored = await this.storage.put(
       b,
       extension,
       mime,
-      r.actor.role === "DEALER_ADMIN" ? r.actor.dealer_id : null,
+      dealerId,
     );
     const url = stored.url;
     try {
@@ -216,7 +219,7 @@ export class CmsController {
           url,
           mime,
           b.length,
-          r.actor.role === "DEALER_ADMIN" ? r.actor.dealer_id : null,
+          dealerId,
           r.actor.id,
         ],
       );

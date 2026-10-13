@@ -105,3 +105,16 @@
     grid-row: auto;
   }
 }
+
+.home-introduction-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:28px; align-items:start; }
+.home-introduction-content,.home-introduction-media { min-width:0; }
+.home-introduction-layout .field-grid { grid-template-columns:minmax(0,1fr); }
+.home-introduction-content { display:flex; flex-direction:column; gap:20px; }
+@media(max-width:767px) { .home-introduction-layout { grid-template-columns:minmax(0,1fr); gap:24px; } }
+
+.statistics-icon-preview { grid-column:1 / -1; }
+.statistics-icon-preview img { width:100px; height:100px; object-fit:contain; padding:16px; border:1px solid #e0e5ec; border-radius:8px; background:#f8fafc; }
+
+.statistics-item-editor { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; gap:28px; }
+.statistics-item-values { display:flex; flex-direction:column; gap:20px; }
+@media(max-width:650px) { .statistics-item-editor { grid-template-columns:minmax(0,1fr); gap:24px; } }

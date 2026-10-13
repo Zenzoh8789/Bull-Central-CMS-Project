@@ -87,7 +87,7 @@ const GoogleMapEmbed = memo(function GoogleMapEmbed({
         </div>
       ) : shouldLoad ? (
         <iframe
-          src={mapUrl}
+          src={mapUrl || undefined}
           title={`${title} map`}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
@@ -136,7 +136,7 @@ export function ContactPage() {
   return (
     <section className="contact-page">
       {c.enabled && c.banner && <div className="contact-banner-wrap">
-        <img src={c.banner} alt={c.bannerAlt ?? "Contact Us"} className="contact-banner-image" />
+        <img src={c.banner || undefined} alt={c.bannerAlt ?? "Contact Us"} className="contact-banner-image" />
       </div>}
       {(c.enabled || d.enabled) && <section className="contact-main-section">
         <div className="content-width contact-page-content">
@@ -149,7 +149,7 @@ export function ContactPage() {
           </div>}
           {d.enabled && <aside className="contact-identity">
             {b.dealerLogo && <div className="dealer-logo-wrap">
-              <img src={b.dealerLogo} alt={b.dealerAlt || d.name || dealer?.name || "Dealer"} className="dealer-logo" />
+              <img src={b.dealerLogo || undefined} alt={b.dealerAlt || d.name || dealer?.name || "Dealer"} className="dealer-logo" />
             </div>}
             <p className="dealer-caption">Authorized Dealer for BULL Construction Equipments</p>
             {s?.enabled && <div className="dealer-social">

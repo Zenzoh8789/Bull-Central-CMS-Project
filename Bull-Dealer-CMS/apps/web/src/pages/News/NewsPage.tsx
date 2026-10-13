@@ -48,7 +48,7 @@ export function NewsPage() {
         </div>
 
         {n.enabled && n.bannerImage && (
-          <img src={n.bannerImage} alt="" />
+          <img src={n.bannerImage || undefined} alt="" />
         )}
       </header>
 

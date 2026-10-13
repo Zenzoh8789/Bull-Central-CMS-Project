@@ -1,3 +1,4 @@
+import { useVisibleAutoplay } from "../../hooks/useVisibleAutoplay";
 import { bannerSlides } from "@bull/content/banners";
 import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
@@ -8,24 +9,12 @@ export function Hero() {
   const banners = bannerSlides(config);
   const [slide, setSlide] = useState(0);
 
-  useEffect(() => {
-    if (
-      !config.enabled ||
-      !config.autoplay ||
-      banners.length < 2 ||
-      matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
-    const timer = setInterval(
-      () => setSlide((s) => (s + 1) % banners.length),
-      config.interval,
-    );
-    return () => clearInterval(timer);
-  }, [slide, banners.length, config.interval, config.enabled, config.autoplay]);
+  const sectionRef = useVisibleAutoplay(() => setSlide(current => (current + 1) % banners.length), config.interval, config.enabled && config.autoplay && banners.length > 1);
   useEffect(() => setSlide(0), [config]);
   if (!config.enabled || !banners.length) return null;
   return (
     <section
+      ref={sectionRef}
       id="banner"
       className="banner"
       aria-label="BULL equipment highlights"
@@ -37,7 +26,7 @@ export function Hero() {
           <img
             key={i}
             className={i === slide % banners.length ? "banner-image active" : "banner-image"}
-            src={item.image}
+            src={item.image || undefined}
             alt={item.alt}
             aria-hidden={i !== slide % banners.length}
             fetchPriority={i === 0 ? "high" : "auto"}

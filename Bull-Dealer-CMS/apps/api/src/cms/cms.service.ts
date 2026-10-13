@@ -524,6 +524,8 @@ export class CmsService {
     )
       throw new BadRequestException("removeOverride must be boolean");
     const { layer, section } = body;
+    if (section === "aboutBullIndia" && layer !== "COMMON")
+      throw new BadRequestException("About BULL India can only be edited in Common selection");
     if (section === "products" && layer !== "COMMON")
       throw new BadRequestException("Products can only be edited in Common selection");
     if (section === "contact" && layer !== "COMMON")
@@ -719,6 +721,8 @@ export class CmsService {
       throw new NotFoundException("Draft not found");
     for (const d of drafts) {
       assertScope(actor, d.layer, d.owner_id);
+      if (d.section_key === "aboutBullIndia" && d.layer !== "COMMON")
+        throw new BadRequestException("About BULL India can only be published from Common selection");
       if (d.section_key === "products" && d.layer !== "COMMON")
         throw new BadRequestException("Products can only be published from Common selection");
       if (d.section_key === "contact" && d.layer !== "COMMON")
@@ -1050,15 +1054,26 @@ export class CmsService {
     });
     return { ok: true };
   }
-  async media(actor: Actor) {
-    const [rows]: any = await this.pool.execute(
-      "SELECT * FROM cms_media" +
-        (actor.role === "DEALER_ADMIN"
-          ? " WHERE dealer_id IS NULL OR dealer_id=?"
-          : "") +
-        " ORDER BY id DESC",
-      actor.role === "DEALER_ADMIN" ? [actor.dealer_id] : [],
-    );
+  async mediaOwner(actor: Actor, requested: number | null) {
+    const owner = actor.role === "DEALER_ADMIN" ? actor.dealer_id : requested;
+    if (actor.role === "DEALER_ADMIN" && requested !== null && requested !== owner) throw new ForbiddenException("Cannot upload for another dealer");
+    if (owner !== null) {
+      if (!Number.isSafeInteger(owner) || owner < 1) throw new BadRequestException("Invalid dealer media owner");
+      assertScope(actor, "DEALER", owner);
+      const [rows]: any = await this.pool.execute("SELECT id FROM dealers WHERE id=? AND active=1", [owner]);
+      if (!rows.length) throw new NotFoundException("Active dealer not found");
+    }
+    return owner;
+  }
+  async media(actor: Actor, query: any = {}) {
+    const limit = query.limit === undefined ? 100 : Number(query.limit);
+    const before = query.before === undefined ? 0 : Number(query.before);
+    if (!Number.isInteger(limit) || limit < 1 || limit > 200 || !Number.isSafeInteger(before) || before < 0) throw new BadRequestException("Invalid media pagination");
+    const owner = query.dealerId === undefined ? (actor.role === "DEALER_ADMIN" ? actor.dealer_id : null) : await this.mediaOwner(actor, Number(query.dealerId));
+    const where: string[] = [], params: any[] = [];
+    if (owner !== null) { where.push("(dealer_id IS NULL OR dealer_id=?)"); params.push(owner); }
+    if (before) { where.push("id<?"); params.push(before); }
+    const [rows]: any = await this.pool.execute("SELECT * FROM cms_media" + (where.length ? " WHERE " + where.join(" AND ") : "") + " ORDER BY id DESC LIMIT " + limit, params);
     return rows;
   }
 }

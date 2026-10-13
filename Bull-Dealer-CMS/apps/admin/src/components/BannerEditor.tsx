@@ -1,3 +1,4 @@
+import { MediaOwnerContext } from "./MediaOwnerContext";
 import { useContext, useRef, useState } from "react";
 import { Plus, Trash2, UploadCloud, X } from "lucide-react";
 import {
@@ -20,6 +21,7 @@ export function BannerEditor({
   onChange: (v: BannerDocument) => void;
   onUploadingChange: (v: boolean) => void;
 }) {
+  const dealerId = useContext(MediaOwnerContext);
   const doc = normalizeBanners(value);
   const persist = useContext(ItemSaveContext);
   const [upload] = useWriteMutation();
@@ -98,6 +100,7 @@ export function BannerEditor({
       for (const file of files) {
         const body = new FormData();
         body.append("file", file);
+        if (dealerId !== null) body.append("dealerId", String(dealerId));
         const result = await upload({ path: "media", body }).unwrap();
         images.push(result.url);
         change({ images: [...images] });

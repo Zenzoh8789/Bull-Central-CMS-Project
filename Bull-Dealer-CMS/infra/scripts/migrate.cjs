@@ -51,6 +51,9 @@ const fs = require("fs"),
     await db.query(
       fs.readFileSync("infra/migrations/004_employees.sql", "utf8"),
     );
+    const [mediaIndexes] = await db.query("SHOW INDEX FROM cms_media");
+    if (!mediaIndexes.some(index => index.Key_name === "idx_media_dealer_id"))
+      await db.query("ALTER TABLE cms_media ADD INDEX idx_media_dealer_id (dealer_id,id)");
     const [sessionColumns] = await db.query("SHOW COLUMNS FROM cms_sessions");
     if (!sessionColumns.some((c) => c.Field === "employee_id"))
       await db.query(

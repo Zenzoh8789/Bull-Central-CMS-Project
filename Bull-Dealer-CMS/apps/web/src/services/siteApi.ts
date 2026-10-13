@@ -1,5 +1,6 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import type { Dealer, Product, Enquiry } from "../types/site";
+export type DealerLocation = { id: number | string; dealerId: number; branchName: string; name: string; state: string; district: string; address: string; phone: string; email: string; latitude?: number; longitude?: number; directionsUrl: string };
 export const api = createApi({
   reducerPath: "dealerApi",
   baseQuery: fetchBaseQuery({ baseUrl: "/api" }),
@@ -16,6 +17,7 @@ export const api = createApi({
     >({
       query: () => "/site",
     }),
+    dealerNetwork: b.query<DealerLocation[], void>({ query: () => "/dealer-network" }),
     products: b.query<Product[], void>({ query: () => "/products" }),
     product: b.query<Product, string>({
       query: (id) => "/products/" + encodeURIComponent(id),
@@ -28,6 +30,7 @@ export const api = createApi({
 
 export const {
   useSiteQuery,
+  useDealerNetworkQuery,
   useProductsQuery,
   useProductQuery,
   useEnquiryMutation,

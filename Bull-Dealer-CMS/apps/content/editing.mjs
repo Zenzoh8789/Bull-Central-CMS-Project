@@ -5,8 +5,15 @@ function normalizeEditorSection(key, value, related = {}) {
   if(key==='banners')return normalizeBanners(value);
   const doc = structuredClone(value);
   if (!doc || typeof doc !== 'object' || Array.isArray(doc)) return doc;
+  if (key === 'locations' && Array.isArray(doc.items)) doc.items = doc.items.map(item => item && typeof item === 'object' && !Array.isArray(item) ? { latitude: 0, longitude: 0, state: "", district: "", ...item } : item);
+  if (key === 'about') {
+    for (const name of ['journey', 'services', 'network', 'reviews', 'design']) {
+      if (doc[name] === undefined) doc[name] = structuredClone(defaults.about[name]);
+      else if (doc[name] && typeof doc[name] === 'object' && !Array.isArray(doc[name])) doc[name] = { ...structuredClone(defaults.about[name]), ...doc[name] };
+    }
+  }
   if (key === 'seo') for (const name of ['keywords', 'robots', 'author', 'themeColor', 'socialTitle', 'socialDescription', 'siteName', 'locale']) if (doc[name] === undefined) doc[name] = defaults.seo[name];
-  if (key === 'statistics' && Array.isArray(doc.items)) doc.items = Array.from({length:5}, (_,i) => doc.items[i] ?? structuredClone(defaults.statistics.items[i]));
+  if (key === 'statistics' && Array.isArray(doc.items)) doc.items = Array.from({length:5}, (_,i) => { const item = doc.items[i] ?? structuredClone(defaults.statistics.items[i]); return item && typeof item === 'object' && !Array.isArray(item) ? { ...item, label: item.label === "Customers Served" ? "Satisfied Customers" : item.label, image: defaults.statistics.items[i].image } : item; });
   if (key === 'products') {
     if (Array.isArray(doc.items)) doc.items = doc.items.map(item => item && typeof item === 'object' && !Array.isArray(item) ? { alt: '', menuAlt: '', newStyle: false, productModel: '', ...item } : item);
     if (doc.categories === undefined) doc.categories = structuredClone(related.equipment?.categories || defaults.equipment.categories);

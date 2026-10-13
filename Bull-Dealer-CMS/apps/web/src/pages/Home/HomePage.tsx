@@ -34,13 +34,13 @@ export function HomePage() {
         })),
       };
   return (
-    <>
+    <div className="home-page">
       
       {p.sections
         .filter((s: any) => s.visible)
         .map((s: any) => (
           <div key={s.key}>{components[s.key]}</div>
         ))}
-    </>
+    </div>
   );
 }

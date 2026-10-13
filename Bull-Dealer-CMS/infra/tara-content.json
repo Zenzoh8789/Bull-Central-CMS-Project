@@ -4,17 +4,17 @@
       {
         "alt": "BULL SD76 Super Smart backhoe loader",
         "url": "",
-        "image": "/Asset/Images/Banner/super-smart-new-banner.webp"
+        "image": ""
       },
       {
         "alt": "BULL Grandia",
         "url": "",
-        "image": "/Asset/Images/Banner/grandia-banner.webp"
+        "image": ""
       },
       {
         "alt": "BULL manufacturing facility",
         "url": "",
-        "image": "/Asset/Images/Banner/plant.jpg"
+        "image": ""
       }
     ],
     "enabled": true,
@@ -24,7 +24,7 @@
   },
   "contact": {
     "intro": "Please fill up the below rows and Submit your Enquiry.",
-    "banner": "/Asset/Images/contact-us/contact-us-banner.jpg",
+    "banner": "",
     "fields": [
       {
         "name": "name",
@@ -82,7 +82,7 @@
   },
   "equipment": {
     "enabled": true,
-    "background": "/Asset/Images/construct/consequipment-bg.jpg",
+    "background": "",
     "categories": [
       {
         "id": "construct",
@@ -101,7 +101,7 @@
     ]
   },
   "footer": {
-    "image": "/Asset/Images/Foot/footer.png",
+    "image": "",
     "groups": [
       {
         "links": [
@@ -205,19 +205,19 @@
       {
         "url": "https://www.bullindia.com/coimbatore-company-transports-machines-by-train-to-delhi.php",
         "date": "January 29, 2025",
-        "image": "/Asset/Images/news and update/015.png",
+        "image": "",
         "title": "Coimbatore company transports machines by train to Delhi"
       },
       {
         "url": "https://www.bullindia.com/bull-machines-unveils.php",
         "date": "March 27, 2025",
-        "image": "/Asset/Images/news and update/unveils-supersmart-2.webp",
+        "image": "",
         "title": "BULL Machines Unveils SuperSmart Backhoe Loader"
       },
       {
         "url": "https://www.bullindia.com/bull-machines-reveals-120cr.php",
         "date": "March 25, 2025",
-        "image": "/Asset/Images/news and update/bull-machines-reveals-120cr-1.webp",
+        "image": "",
         "title": "Bull Machines reveals ₹120 Cr investment plan, 2x production soon"
       }
     ],
@@ -231,9 +231,9 @@
         "tag": "BULL EQUIPMENT",
         "url": "https://www.bullindia.com/bull-sd76-bs5-super-smart.php",
         "name": "SD76 BS5 - SUPER SMART",
-        "image": "/Asset/Images/construct/SD76_bs4.png",
+        "image": "",
         "category": "Backhoe loaders",
-        "menuImage": "/Asset/Images/nav product/product-sd76-bs4.png",
+        "menuImage": "",
         "menuLabel": "SD76 - BS5 SUPER SMART",
         "menuOrder": 1,
         "showInMenu": true,
@@ -244,9 +244,9 @@
         "tag": "BULL EQUIPMENT",
         "url": "https://www.bullindia.com/bull-hd-76-loader.php",
         "name": "Bull LOADER - HD76",
-        "image": "/Asset/Images/construct/HD76-loader.png",
+        "image": "",
         "category": "Backhoe loaders",
-        "menuImage": "/Asset/Images/nav product/bull-loader-hd76-sm.png",
+        "menuImage": "",
         "menuLabel": "BULL LOADER HD76",
         "menuOrder": 2,
         "showInMenu": true,
@@ -257,9 +257,9 @@
         "tag": "BULL EQUIPMENT",
         "url": "https://www.bullindia.com/bull-skid-steer-av490.php",
         "name": "Bull Skid Steer AV490",
-        "image": "/Asset/Images/construct/SKid (2).png",
+        "image": "",
         "category": "Skid steers",
-        "menuImage": "/Asset/Images/nav product/skid-stree-sm.png",
+        "menuImage": "",
         "menuLabel": "SKID STEER – AV490",
         "menuOrder": 3,
         "showInMenu": true,
@@ -270,7 +270,7 @@
         "tag": "BULL EQUIPMENT",
         "url": "https://www.bullindia.com/",
         "name": "Bull Smart Kid",
-        "image": "/Asset/Images/construct/Smartkid.png",
+        "image": "",
         "category": "Skid steers",
         "menuImage": "",
         "menuLabel": "BULL SMART KID",
@@ -284,7 +284,7 @@
   "service": {
     "alt": "Service and Spare Parts Banner",
     "url": "https://www.bullindia.com/register.php",
-    "image": "/Asset/Images/Service.png",
+    "image": "",
     "enabled": true,
     "heading": "SERVICES & SPARE PARTS"
   },
@@ -322,32 +322,32 @@
     "items": [
       {
         "alt": "BULL customer testimonial 1",
-        "image": "/Asset/Images/customer/thumbnail1.jpg",
+        "image": "",
         "videoId": "m2VSTjDi0nA"
       },
       {
         "alt": "BULL customer testimonial 2",
-        "image": "/Asset/Images/customer/thumbnai2.jpg",
+        "image": "",
         "videoId": "z1V7sK82iDc"
       },
       {
         "alt": "BULL customer testimonial 3",
-        "image": "/Asset/Images/customer/thumbnail3.jpg",
+        "image": "",
         "videoId": "GBsTrkKWsA4"
       },
       {
         "alt": "BULL customer testimonial 4",
-        "image": "/Asset/Images/customer/thumbnail4.jpg",
+        "image": "",
         "videoId": "W61SVQl3wtE"
       },
       {
         "alt": "BULL customer testimonial 5",
-        "image": "/Asset/Images/customer/thumbnail5.jpg",
+        "image": "",
         "videoId": "fzi0q8BRVVU"
       },
       {
         "alt": "BULL customer testimonial 6",
-        "image": "/Asset/Images/customer/thumbnail6.jpg",
+        "image": "",
         "videoId": "N7m2KzENATk"
       }
     ],
@@ -357,7 +357,7 @@
   "about": {
     "alt": "BULL equipment dealership",
     "text": "Tara Autohub Pvt. Ltd., established in 2016, brings nine years of industry experience and has been a Bull Machines channel partner for two years. Based in Begusarai, the dealership has shown strong growth with 3 machine sales in FY 2023–24 and 16 in FY 2024–25. With strong relationships with local bankers and NBFCs, Tara Autohub continues to expand Bull’s market presence with reliable support and trust.",
-    "image": "/images/dealer.jpg",
+    "image": "",
     "enabled": true,
     "heading": "Tara Auto Hub Pvt. Ltd.",
     "buttonUrl": "https://www.bullindia.com/about-us.php",
@@ -366,7 +366,7 @@
   "branding": {
     "enabled": true,
     "brandAlt": "BULL",
-    "brandLogo": "/Asset/Images/bull-machine-logo.png",
+    "brandLogo": "/Asset/Images/default/bull-logo.png",
     "dealerAlt": "Tara Auto Hub Pvt. Ltd.",
     "dealerLogo": "/images/tara-logo.png"
   },
@@ -384,7 +384,7 @@
     "items": [
       {
         "alt": "Dealer gallery",
-        "image": "/images/dealer.jpg",
+        "image": "",
         "caption": "BULL equipment"
       }
     ],
@@ -504,7 +504,7 @@
     "favicon": "/Asset/Images/favicon.ico",
     "canonical": "https://bulltaraautohub.com/",
     "description": "BULL construction equipment, local sales and service support.",
-    "socialImage": "/Asset/Images/Banner/super-smart-new-banner.webp"
+    "socialImage": ""
   },
   "social": {
     "items": [

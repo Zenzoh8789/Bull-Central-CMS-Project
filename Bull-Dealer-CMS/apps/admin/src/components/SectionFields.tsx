@@ -22,6 +22,21 @@ export function SectionFields({
   onUploadingChange,
 }: Props) {
   const shared = { media, onUploadingChange };
+  if (section === "about") {
+    const key = variant && variant !== "intro" ? variant : null;
+    return <section className="editor-card">
+      {key === "network" && <p className="notice">Reach Us automatically shows active dealers in this dealer's state. Manage state, district and address in Dealers; publish phone/email under Contact US → Dealer location.</p>}
+      {key === "reviews" && <p className="notice">Enter actual published customer reviews and the dealer's Google review links. No sample ratings are shown on the website. Submit a Review opens Review link; View All opens View all link.</p>}
+      {!key ? <div className="home-introduction-layout">
+        <div className="home-introduction-content">
+          <Fields {...shared} path="about" value={value} template={{ heading: "", text: "" }} onChange={onChange} />
+          <Fields {...shared} path="about.design" variant="home-explore" value={value.design} template={{ homeButtonLabel: "", homeButtonUrl: "" }} onChange={next => onChange({ ...value, design: { ...value.design, ...next } })} />
+        </div>
+        <div className="home-introduction-media"><Fields {...shared} path="about" value={value} template={{ image: "", alt: "" }} onChange={onChange} /></div>
+      </div> : <Fields {...shared} path={`about.${key}`} value={value[key]} template={template[key]} onChange={next => onChange({ ...value, [key]: next })} />}
+
+    </section>;
+  }
   if (section === "deliveryMedia") return <section className="editor-card"><Fields {...shared} path="deliveryMedia.items" value={value.items} template={template.items} onChange={(items) => onChange({ ...value, items })} /></section>;
   if (section === "banners")
     return (

@@ -1,3 +1,4 @@
+import { useCarouselSwipe } from "../../hooks/useCarouselSwipe";
 import { ProductLaunchName } from "../ProductLaunch/ProductLaunchName";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type React from "react";
@@ -29,8 +30,6 @@ export function Equipment({
   const [paused, setPaused] = useState(false);
   const optionsRef = useRef<HTMLDivElement>(null);
   const lastClick = useRef(0);
-  const touchStart = useRef<{ x: number; y: number } | null>(null);
-  const swiped = useRef(false);
 
   useEffect(() => {
     const media = matchMedia("(max-width: 1024px)");
@@ -62,6 +61,7 @@ export function Equipment({
       : track.scrollLeft <= 2 ? end : Math.max(0, track.scrollLeft - step);
     track.scrollTo({ left, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
+  const swipe = useCarouselSwipe(move, () => { lastClick.current = Date.now(); }, mobile && items.length > 1);
   const sectionRef = useVisibleAutoplay(
     () => { if (Date.now() - lastClick.current >= 4000) move(1); },
     4000,
@@ -106,13 +106,13 @@ export function Equipment({
               rel="noreferrer"
               aria-label={`View ${current.name} specifications`}
             >
-              <img
+              {current.image && <img
                 key={current.id}
-                src={current.image}
+                src={current.image || undefined}
                 alt={current.name}
                 loading="lazy"
                 decoding="async"
-              />
+              />}
             </a>
           </div>
 
@@ -122,26 +122,13 @@ export function Equipment({
             <div
               ref={optionsRef}
               className="equipment-options"
-              onTouchStart={(event) => { const point = event.touches[0]; touchStart.current = { x: point.clientX, y: point.clientY }; swiped.current = false; }}
-              onTouchEnd={(event) => {
-                const start = touchStart.current;
-                touchStart.current = null;
-                if (!start || !mobile) return;
-                const point = event.changedTouches[0];
-                const dx = point.clientX - start.x;
-                const dy = point.clientY - start.y;
-                if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
-                  swiped.current = true;
-                  lastClick.current = Date.now();
-                  move(dx < 0 ? 1 : -1);
-                }
-              }}
-              onClickCapture={(event) => { if (swiped.current) { event.preventDefault(); event.stopPropagation(); swiped.current = false; } }}
+              {...swipe}
               onMouseLeave={() => { if (!mobile) setSelected(""); }}
             >
               {items.map((p) => (
                 <div
                   key={p.id}
+                  aria-hidden={mobile && p.id !== current.id}
                   className={
                     "equipment-option" + (category === "Backhoe loaders" && p.newStyle ? " new-product-style" : "") +
                     (current.id === p.id ? " selected" : "")
@@ -152,17 +139,18 @@ export function Equipment({
                     target="_blank"
                     rel="noreferrer"
                     aria-label={p.name}
+                    tabIndex={mobile && p.id !== current.id ? -1 : undefined}
                     className="machine-select"
                     onMouseEnter={() => { if (!mobile) setSelected(p.id); }}
                     onFocus={() => setSelected(p.id)}
                     onClick={() => setSelected(p.id)}
                   >
-                    <img
-                      src={p.image}
+                    {p.image && <img
+                      src={p.image || undefined}
                       alt={p.name}
                       loading="lazy"
                       decoding="async"
-                    />
+                    />}
                     {category === "Backhoe loaders" && p.newStyle ? <div className="product-launch-copy"><b className="product-new-badge">NEW</b><ProductLaunchName name={p.name} />{p.productModel && <small className="product-launch-model">{p.productModel}</small>}</div> : <span>{p.name}</span>}
                   </a>
                 </div>

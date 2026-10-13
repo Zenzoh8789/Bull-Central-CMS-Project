@@ -18,15 +18,10 @@ export function ContactSettings({ section, value, template, media, onChange, onU
     </section></div>
   );
   if (section === "locations") {
-    const first = value.items?.[0] || template.items[0];
     return <div className="purpose-editor"><section className="editor-card">
-      <h3>Dealer location</h3>
-      <label className="field" htmlFor="field-contactLocation.mapUrl">Google Maps embed link
-        <input id="field-contactLocation.mapUrl" type="url" value={first.mapUrl || ""} onChange={e => onChange({ ...value, enabled: true, items: [{ ...first, enabled: true, title: "Dealer location", mapUrl: e.target.value }] })} />
-      </label>
-      <Fields {...shared} path="contactLocation" value={first}
-        template={{ name: "", address: "", phone: "", email: "" }}
-        onChange={next => onChange({ ...value, enabled: true, items: [{ ...next, enabled: true, title: "Dealer location" }] })} />
+      <h3>Dealer branches</h3>
+      <p className="notice">Add each branch under this dealer. Enter its district and state, address and contact details. Save and publish to show all enabled branches on the About page. Latitude and longitude are optional for exact map pins.</p>
+      <Fields {...shared} path="locations" value={value} template={{ enabled: true, items: [{ enabled: true, title: "", name: "", state: "", district: "", address: "", phone: "", email: "", mapUrl: "", latitude: 0, longitude: 0 }] }} onChange={onChange} />
     </section></div>;
   }
   return <div className="purpose-editor"><section className="editor-card">

@@ -1,0 +1,17 @@
+.dealer-state-map { width: 100%; min-height: 320px; padding: 12px 0; }
+.dealer-state-map svg { display: block; width: 100%; height: auto; }
+.dealer-state-outline path { fill: #e3e4e6; stroke: #e3e4e6; stroke-width: 1; stroke-linejoin: round; }
+.dealer-state-title { fill: #9b9da1; font-size: 28px; font-weight: 700; font-family: inherit; }
+.dealer-map-pin { cursor: pointer; outline: none; }
+.dealer-pin-body { fill: #ffbf00; stroke: #fff; stroke-width: 3; }
+.dealer-pin-center { fill: #252525; }
+.dealer-pin-label { fill: #202020; font-size: 16px; font-family: inherit; font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.dealer-pin-leader { stroke: #a0a0a0; stroke-width: 1; }
+.dealer-map-pin.is-selected .dealer-pin-body, .dealer-map-pin:focus-visible .dealer-pin-body { fill: #f4a400; stroke: #222; stroke-width: 3; }
+.dealer-map-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.dealer-map-legend button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #e2e2e2; background: #fff; padding: 6px 10px; border-radius: 4px; font: inherit; font-size: 12px; cursor: pointer; color: #333; }
+.dealer-map-legend button[aria-pressed="true"] { border-color: #fbb120; background: #fff3d1; }
+.dealer-map-legend button span { display: inline-flex; justify-content: center; align-items: center; width: 20px; height: 20px; border-radius: 50%; background: #fbb120; color: #222; }
+.dealer-state-map .dealer-map-note { margin: 12px 0 0; text-align: center; font-size: 11px; line-height: 1.5; color: #777; }
+.about-location.is-selected { border-color: #fbb120; background: #fffcf4; }
+@media (max-width:600px) { .dealer-state-map { min-height: 0; } .dealer-pin-label { font-size: 18px; } }

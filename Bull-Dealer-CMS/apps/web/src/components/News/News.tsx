@@ -1,3 +1,4 @@
+import { useCarouselSwipe } from "../../hooks/useCarouselSwipe";
 import { useVisibleAutoplay } from "../../hooks/useVisibleAutoplay";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -30,7 +31,7 @@ export function NewsCard({ article: a }: { article: any }) {
       <div className="news-photo">
         {a.image && (
           <img
-            src={a.image}
+            src={a.image || undefined}
             alt={a.title}
             loading="lazy"
             decoding="async"
@@ -74,10 +75,9 @@ export function News() {
   const looping = false;
   const [active, setActive] = useState(0);
   const lastManual = useRef(0);
-  const touchStart = useRef<{ x: number; y: number } | null>(null);
-  const swiped = useRef(false);
   const maxSlide = Math.max(0, n.items.length - size);
   const select = (index: number) => { lastManual.current = Date.now(); setActive((index + maxSlide + 1) % (maxSlide + 1)); };
+  const swipe = useCarouselSwipe(direction => select(active + direction), () => { lastManual.current = Date.now(); }, maxSlide > 0);
   const sectionRef = useVisibleAutoplay(() => {
     if (!focused.current && Date.now() - lastManual.current >= 5000) setActive((index) => (index + 1) % (maxSlide + 1));
   }, 5000, n.enabled && maxSlide > 0 && !reduced);
@@ -136,9 +136,7 @@ export function News() {
       <div className="news-wrap">
         <div
           className="news-carousel"
-          onTouchStart={(event) => { const p = event.touches[0]; touchStart.current = { x: p.clientX, y: p.clientY }; swiped.current = false; lastManual.current = Date.now(); }}
-          onTouchEnd={(event) => { const start = touchStart.current; touchStart.current = null; if (!start) return; const p = event.changedTouches[0]; const dx = p.clientX - start.x; const dy = p.clientY - start.y; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { swiped.current = true; select(active + (dx < 0 ? 1 : -1)); } }}
-          onClickCapture={(event) => { if (swiped.current) { event.preventDefault(); event.stopPropagation(); swiped.current = false; } }}
+          {...swipe}
           onFocusCapture={() => {
             focused.current = (document.activeElement as HTMLElement | null)?.matches(":focus-visible") || false;
           }}
@@ -163,7 +161,7 @@ export function News() {
                 >
                   {a.image && (
                     <img
-                      src={a.image}
+                      src={a.image || undefined}
                       alt={copy > 0 ? "" : a.title}
                       loading="lazy"
                       decoding="async"

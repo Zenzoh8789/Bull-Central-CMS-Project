@@ -219,7 +219,7 @@ export function ProductsMenu({ mobile = false }: { mobile?: boolean }) {
                       close();
                     }}
                   >
-                    <img src={product.image} alt="" />
+                    <img src={product.image || undefined} alt="" />
                     {product.category === "Backhoe loaders" && product.newStyle ? <div className="product-launch-copy"><b className="product-new-badge">NEW</b><ProductLaunchName name={product.name} />{product.productModel && <small className="product-launch-model">{product.productModel}</small>}</div> : <span>{product.name}</span>}
                   </a>
                 );

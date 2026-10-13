@@ -1,6 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { mkdir, writeFile, unlink } from "node:fs/promises";
-import { resolve, join } from "node:path";
+import { resolve, join, isAbsolute } from "node:path";
+import { homedir } from "node:os";
 import { randomUUID } from "node:crypto";
 
 export function mediaConfig(env: NodeJS.ProcessEnv) {
@@ -8,7 +9,12 @@ export function mediaConfig(env: NodeJS.ProcessEnv) {
     throw new Error(
       "Only local VPS media storage is supported. Set MEDIA_STORAGE=local.",
     );
-  return { driver: "local", dir: resolve(env.MEDIA_DIR || "uploads") };
+  if (env.MEDIA_DIR && !isAbsolute(env.MEDIA_DIR))
+    throw new Error("MEDIA_DIR must be an absolute persistent storage path outside source/public folders.");
+  const dir = resolve(env.MEDIA_DIR || join(homedir(), ".bull-cms", "uploads"));
+  if (dir.split(/[\\/]+/).some(segment => ["public", "src", "node_modules"].includes(segment.toLowerCase())))
+    throw new Error("MEDIA_DIR cannot be a source/public folder. Use a dedicated VPS uploads directory.");
+  return { driver: "local", dir };
 }
 
 @Injectable()
@@ -18,16 +24,19 @@ export class MediaStorage {
     buffer: Buffer,
     extension: string,
     _mime: string,
-    _dealerId: number | null,
+    dealerId: number | null,
   ) {
     if (!["png", "jpg", "webp", "pdf"].includes(extension))
       throw new Error("Unsupported media extension");
+    if (dealerId !== null && (!Number.isSafeInteger(dealerId) || dealerId < 1)) throw new Error("Invalid dealer media owner");
+    const folder = dealerId === null ? "common" : `dealer-${dealerId}`;
+    const directory = join(this.config.dir, folder);
     const name = randomUUID() + "." + extension;
-    await mkdir(this.config.dir, { recursive: true });
-    await writeFile(join(this.config.dir, name), buffer, { flag: "wx" });
+    await mkdir(directory, { recursive: true });
+    await writeFile(join(directory, name), buffer, { flag: "wx" });
     return {
-      url: "/uploads/" + name,
-      discard: () => unlink(join(this.config.dir, name)),
+      url: "/uploads/" + folder + "/" + name,
+      discard: () => unlink(join(directory, name)),
     };
   }
 }

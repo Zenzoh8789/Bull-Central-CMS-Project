@@ -25,3 +25,19 @@ test('missing database banner content stays empty instead of returning seeded re
 test('targeted banners use the same legacy state aliases as dealer selection',()=>{
  const item={...entry().items[0],states:['Bihar']};assert.ok(bannerMatches(item,{state:'',location:'Patna, BR'}));assert.ok(bannerMatches(item,{state:' Bihar ',location:'Unknown'}));assert.ok(!bannerMatches(item,{location:'Unknown'}));
 });
+
+
+test("legacy per-image alt arrays save without unknown-field errors", () => {
+ const doc = entry();
+ (doc.items[0] as any).imageAlts = ["First machine", "Second machine", "Third machine"];
+ const saved: any = validateSection("banners", doc);
+ assert.deepEqual(saved.items[0].imageAlts, ["First machine", "Second machine", "Third machine"]);
+ assert.equal(bannerSlides(saved)[1].alt, "Second machine");
+});
+
+
+test("empty image strings never become renderable banner slides", () => {
+ const doc = entry(); doc.items[0].images = ["", "  ", "/uploaded.png"];
+ assert.equal(bannerSlides(doc).length, 1);
+ assert.equal(bannerSlides(doc)[0].image, "/uploaded.png");
+});

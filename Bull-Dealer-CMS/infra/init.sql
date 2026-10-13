@@ -5,10 +5,10 @@ CREATE TABLE enquiries (id BIGINT AUTO_INCREMENT PRIMARY KEY, reference VARCHAR(
 INSERT INTO dealers VALUES (1,'Tara Auto Hub Pvt. Ltd.','Bihar','E1-50 Block Jai Prakash Nagar, Digha Ashiana Road, Digha, Patna, Bihar 800011','Established in 2016, Tara Auto Hub is a BULL channel partner serving Bihar. We bring local knowledge and a personal approach to equipment sales, service enquiries, and ownership support.',1);
 INSERT INTO dealer_domains VALUES ('bulltaraautohub.com',1),('www.bulltaraautohub.com',1),('localhost',1),('127.0.0.1',1);
 INSERT INTO products (id,name,category,image,tag,description,url,sort_order) VALUES
-('sd76','SD76 Super Smart','Backhoe loaders','/images/backhoe.png','SUPER SMART','A versatile backhoe loader for demanding digging and loading applications.','https://www.bullindia.com/bull-sd76-bs5-super-smart.php',1),
-('hd76','HD76 Loader','Backhoe loaders','/images/loader.png','BUILT FOR THE LOAD','A capable loading partner for material handling and everyday site work.','https://www.bullindia.com/bull-hd-76-loader.php',2),
-('av490','AV490 Skid Steer','Skid steers','/images/skid.png','COMPACT & CAPABLE','Compact equipment designed for versatile work in space-conscious environments.','https://www.bullindia.com/bull-skid-steer-av490.php',3),
-('smartkid','Smart Kid','Skid steers','/images/smartkid.png','SMALL SIZE. BIG POSSIBILITIES.','Explore the compact BULL range for your next specialised application.','https://www.bullindia.com/',4);
+('sd76','SD76 Super Smart','Backhoe loaders','','SUPER SMART','A versatile backhoe loader for demanding digging and loading applications.','https://www.bullindia.com/bull-sd76-bs5-super-smart.php',1),
+('hd76','HD76 Loader','Backhoe loaders','','BUILT FOR THE LOAD','A capable loading partner for material handling and everyday site work.','https://www.bullindia.com/bull-hd-76-loader.php',2),
+('av490','AV490 Skid Steer','Skid steers','','COMPACT & CAPABLE','Compact equipment designed for versatile work in space-conscious environments.','https://www.bullindia.com/bull-skid-steer-av490.php',3),
+('smartkid','Smart Kid','Skid steers','','SMALL SIZE. BIG POSSIBILITIES.','Explore the compact BULL range for your next specialised application.','https://www.bullindia.com/',4);
 
 
 -- Apply once to an existing database before deploying this version.
@@ -17,7 +17,7 @@ ALTER TABLE products
  ADD COLUMN menu_image VARCHAR(500) NOT NULL DEFAULT '',
  ADD COLUMN show_in_menu BOOLEAN NOT NULL DEFAULT FALSE,
  ADD COLUMN menu_order INT NOT NULL DEFAULT 0;
-UPDATE products SET menu_label = 'SD76 - BS5 SUPER SMART', menu_image = '/Asset/Images/nav product/product-sd76-bs4.png', show_in_menu = 1, menu_order = 1 WHERE id = 'sd76';
-UPDATE products SET menu_label = 'BULL LOADER HD76', menu_image = '/Asset/Images/nav product/bull-loader-hd76-sm.png', show_in_menu = 1, menu_order = 2 WHERE id = 'hd76';
-UPDATE products SET menu_label = 'SKID STEER – AV490', menu_image = '/Asset/Images/nav product/skid-stree-sm.png', show_in_menu = 1, menu_order = 3 WHERE id = 'av490';
+UPDATE products SET menu_label = 'SD76 - BS5 SUPER SMART', menu_image = '', show_in_menu = 1, menu_order = 1 WHERE id = 'sd76';
+UPDATE products SET menu_label = 'BULL LOADER HD76', menu_image = '', show_in_menu = 1, menu_order = 2 WHERE id = 'hd76';
+UPDATE products SET menu_label = 'SKID STEER – AV490', menu_image = '', show_in_menu = 1, menu_order = 3 WHERE id = 'av490';
 UPDATE products SET menu_label = 'BULL SMART KID', menu_image = '', show_in_menu = 0, menu_order = 4 WHERE id = 'smartkid';

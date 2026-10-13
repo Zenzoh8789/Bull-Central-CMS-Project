@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import defaults from "@bull/content";
 import { validateSection, resolveContent, sectionKeys } from "./cms/content";
 import { hashPassword, verifyPassword, assertScope } from "./cms/auth";
-test("all 20 audited section defaults validate", () => {
-  assert.equal(sectionKeys.length, 20);
+test("all registered section defaults validate", () => {
+  assert.equal(sectionKeys.length, Object.keys(defaults).length);
   for (const key of sectionKeys)
     assert.doesNotThrow(() => validateSection(key, defaults[key]));
 });
@@ -59,4 +59,14 @@ test("password verification and dealer scope boundaries", () => {
   assert.doesNotThrow(() => assertScope(actor, "OVERRIDE", 1));
   assert.throws(() => assertScope(actor, "DEALER", 2));
   assert.throws(() => assertScope(actor, "COMMON", 0));
+});
+
+
+test("statistics icons are fixed defaults while value and label remain editable", () => {
+ const doc: any = structuredClone(defaults.statistics);
+ doc.items[0] = { ...doc.items[0], value: "123+", label: "Updated label", image: "/uploads/custom.png" };
+ const saved: any = validateSection("statistics", doc);
+ assert.equal(saved.items[0].value, "123+");
+ assert.equal(saved.items[0].label, "Updated label");
+ assert.equal(saved.items[0].image, defaults.statistics.items[0].image);
 });

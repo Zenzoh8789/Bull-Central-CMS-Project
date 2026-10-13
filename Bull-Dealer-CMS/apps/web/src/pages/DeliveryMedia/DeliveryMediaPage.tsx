@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Grid2X2,
+  ZoomIn,
   Image,
   Play,
   X,
@@ -64,7 +65,7 @@ function MediaDialog({ item, onClose }: { item: Entry; onClose: () => void }) {
           referrerPolicy="strict-origin-when-cross-origin"
         />
       ) : (
-        <img src={item.image} alt={item.alt || item.title} />
+        <img src={item.image || undefined} alt={item.alt || item.title} />
       )}
       <p>
         {item.title} — {item.district}, {item.state}
@@ -80,6 +81,18 @@ export function DeliveryMediaPage() {
     [type, setType] = useState("all"),
     [page, setPage] = useState(1),
     [selected, setSelected] = useState<Entry | null>(null);
+  const grid = useRef<HTMLDivElement>(null);
+  const pageRequested = useRef(false);
+  const changePage = (next: number) => {
+    pageRequested.current = true;
+    setPage(next);
+  };
+  useEffect(() => {
+    if (!pageRequested.current) return;
+    pageRequested.current = false;
+    grid.current?.focus({ preventScroll: true });
+    grid.current?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [page]);
   const districtKey = (item: Entry) =>
     item.district.trim().toLowerCase() + "|" + item.state.trim().toLowerCase();
   const districts = Array.from(
@@ -94,9 +107,18 @@ export function DeliveryMediaPage() {
     (item) => !district || districtKey(item) === district,
   );
   const filtered = local.filter((item) => type === "all" || item.type === type);
-  const pages = Math.max(1, Math.ceil(filtered.length / 6));
+  const grouped = new Map<string, { title: string; items: Entry[] }>();
+  filtered.forEach((item) => {
+    const title = item.title.trim() || "Delivery media";
+    const key = title.toLowerCase();
+    const group = grouped.get(key);
+    if (group) group.items.push(item);
+    else grouped.set(key, { title, items: [item] });
+  });
+  const sections = Array.from(grouped.values());
+  const pages = Math.max(1, Math.ceil(sections.length / 2));
   const current = Math.min(page, pages);
-  const visible = filtered.slice((current - 1) * 6, current * 6);
+  const visible = sections.slice((current - 1) * 2, current * 2);
   return (
     <main className="delivery-gallery">
       <div className="delivery-breadcrumb">
@@ -105,7 +127,7 @@ export function DeliveryMediaPage() {
       {content.about?.image && (
         <section className="delivery-about">
           <img
-            src={content.about.image}
+            src={content.about.image || undefined}
             alt={content.about.alt || "About BULL"}
           />
           <div>
@@ -115,11 +137,6 @@ export function DeliveryMediaPage() {
           </div>
         </section>
       )}
-      <h1>{gallery.heading || "Delivery media gallery"}</h1>
-      <p className="delivery-subtitle">
-        {gallery.description || "Customer handovers, photos and videos"}
-      </p>
-      <h2 className="delivery-browse">Browse by district</h2>
       <div className="delivery-districts" aria-label="Delivery districts">
         <button
           aria-pressed={!district}
@@ -168,11 +185,15 @@ export function DeliveryMediaPage() {
           </button>
         ))}
       </div>
-      <div className="delivery-cards">
-        {visible.map((item, i) => (
+      <div ref={grid} key={current} tabIndex={-1} className="delivery-product-sections" aria-label="Delivery photos and videos">
+        {visible.map((group) => (
+          <section className="delivery-product-section" key={group.title.toLowerCase()} aria-label={group.title}>
+            <h2>{group.title}</h2>
+            <div className="delivery-gallery-grid">
+        {group.items.map((item, i) => (
           <button
-            className="delivery-card"
-            key={(current - 1) * 6 + i}
+            className="delivery-gallery-item"
+            key={i}
             onClick={() => setSelected(item)}
             aria-label={"Open " + item.title + " in " + item.district}
           >
@@ -190,7 +211,7 @@ export function DeliveryMediaPage() {
               </span>
             ) : (
               <span className="delivery-photo">
-                <Image size={22} />
+                <ZoomIn size={38} strokeWidth={2.5} />
               </span>
             )}
             <span className="delivery-caption">
@@ -201,22 +222,25 @@ export function DeliveryMediaPage() {
             </span>
           </button>
         ))}
+            </div>
+          </section>
+        ))}
       </div>
       {!filtered.length && (
         <p className="delivery-empty">
           No delivery media published{district ? " for this district" : " yet"}.
         </p>
       )}
-      {filtered.length > 0 && (
+      {pages > 1 && (
         <div className="delivery-pagination">
           <span>
-            Showing {(current - 1) * 6 + 1}–
-            {Math.min(current * 6, filtered.length)} of {filtered.length}
+            Showing {(current - 1) * 2 + 1}–
+            {Math.min(current * 2, sections.length)} of {sections.length} products
           </span>
           <nav aria-label="Gallery pages">
             <button
               disabled={current === 1}
-              onClick={() => setPage(current - 1)}
+              onClick={() => changePage(current - 1)}
             >
               <ChevronLeft size={18} />
               Previous
@@ -226,7 +250,7 @@ export function DeliveryMediaPage() {
             </span>
             <button
               disabled={current === pages}
-              onClick={() => setPage(current + 1)}
+              onClick={() => changePage(current + 1)}
             >
               Next
               <ChevronRight size={18} />

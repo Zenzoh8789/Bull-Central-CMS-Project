@@ -7,6 +7,9 @@ export class SiteController {
     if (this.repository.pool) await this.repository.pool.query("SELECT 1");
     return { status: "ok", mode: this.repository.demo ? "demo" : "mysql" };
   }
+  @Get("dealer-network") network(@Headers("host") host: string) {
+    return this.repository.network(host);
+  }
   @Get("site") site(@Headers("host") host: string) {
     return this.repository.site(host);
   }

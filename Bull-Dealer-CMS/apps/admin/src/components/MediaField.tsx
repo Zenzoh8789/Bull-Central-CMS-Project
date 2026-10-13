@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { MediaOwnerContext } from "./MediaOwnerContext";
+import { useState, useContext } from "react";
 import { UploadCloud, Image as ImageIcon, FolderOpen } from "lucide-react";
 import { useWriteMutation, errorText } from "../services/api";
 export function MediaField({
@@ -20,6 +21,7 @@ export function MediaField({
   document?: boolean;
   allowRemove?: boolean;
 }) {
+  const dealerId = useContext(MediaOwnerContext);
   const [upload, { isLoading }] = useWriteMutation();
   const [message, setMessage] = useState("");
   const [selected, setSelected] = useState<{
@@ -53,6 +55,7 @@ export function MediaField({
     }
     const body = new FormData();
     body.append("file", file);
+    if (dealerId !== null) body.append("dealerId", String(dealerId));
     onUploadingChange?.(true);
     try {
       const result = await upload({ path: "media", body }).unwrap();

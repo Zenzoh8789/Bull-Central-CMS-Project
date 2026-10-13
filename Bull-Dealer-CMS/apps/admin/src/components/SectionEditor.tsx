@@ -1,3 +1,4 @@
+import { MediaOwnerContext } from "./MediaOwnerContext";
 import { MediaDealerStateContext } from "./MediaDealerStateContext";
 import { dealerState } from "../utils/dealerState";
 import { ItemSaveContext } from "./ItemSaveContext";
@@ -33,7 +34,7 @@ export function SectionEditor({
     refetchOnMountOrArgChange: true,
   });
   const drafts = useReadQuery("drafts");
-  const media = useReadQuery("media");
+  const media = useReadQuery((layer === "DEALER" || layer === "OVERRIDE") && owner ? `media?dealerId=${owner}&limit=100` : "media?limit=100");
   const dealerScope = layer === "DEALER" || layer === "OVERRIDE";
   const resolved = useReadQuery(`dealers/${owner}/resolved`, {
     skip: !owner || !dealerScope,
@@ -203,7 +204,7 @@ export function SectionEditor({
               Update the API and reload.
             </p>
           )}
-          <MediaDealerStateContext.Provider value={mediaState}>
+          <MediaOwnerContext.Provider value={dealerScope ? owner : null}><MediaDealerStateContext.Provider value={mediaState}>
           <ItemSaveContext.Provider value={persist}>
             <fieldset
               disabled={
@@ -232,7 +233,7 @@ export function SectionEditor({
               )}
             </fieldset>
           </ItemSaveContext.Provider>
-          </MediaDealerStateContext.Provider>
+          </MediaDealerStateContext.Provider></MediaOwnerContext.Provider>
           {!readOnly && (
             <div className="sticky-actions">
               <span

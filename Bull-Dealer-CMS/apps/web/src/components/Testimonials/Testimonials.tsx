@@ -1,4 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useCarouselSwipe } from "../../hooks/useCarouselSwipe";
+import { useAppSelector } from "../../store/hooks";
+import { useVisibleAutoplay } from "../../hooks/useVisibleAutoplay";
+import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { asset } from "../../data/siteContent";
 import { useContent } from "../../services/useContent";
@@ -12,12 +15,11 @@ type OpenVideo = {
 
 export function Testimonials() {
   const { testimonials: t } = useContent();
+  const menuOpen = useAppSelector(state => state.ui.menuOpen);
 
   const [active, setActive] = useState(0);
   const [video, setVideo] = useState<OpenVideo | null>(null);
 
-  const touchStart = useRef<{ x: number; y: number } | null>(null);
-  const swiped = useRef(false);
   const lastManual = useRef(0);
   const count = t.items.length;
 
@@ -25,31 +27,27 @@ export function Testimonials() {
     if (!count) return;
 
     lastManual.current = Date.now();
-    setActive((index + count) % count);
+    setActive(current => {
+      const target = ((index % count) + count) % count;
+      const currentIndex = ((current % count) + count) % count;
+      let delta = target - currentIndex;
+      if (delta > count / 2) delta -= count;
+      if (delta < -count / 2) delta += count;
+      return current + delta;
+    });
   };
 
-  useEffect(() => {
-    if (!count || video) return;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-
-    const timer = window.setInterval(() => {
-      if (Date.now() - lastManual.current >= 4000) setActive((current) => (current + 1) % count);
-    }, 4000);
-
-    return () => {
-      window.clearInterval(timer);
-    };
-  }, [count, video]);
-
+  const swipe = useCarouselSwipe(direction => move(active + direction), () => { lastManual.current = Date.now(); }, count > 1 && !menuOpen);
+  const sectionRef = useVisibleAutoplay(() => {
+    if (Date.now() - lastManual.current >= 4000) setActive(current => current + 1);
+  }, 4000, t.enabled && count > 1 && !video);
   if (!t.enabled || !count) {
     return null;
   }
 
   return (
     <section
+      ref={sectionRef}
       id="customer"
       className="testimonials"
       aria-label={t.heading}
@@ -69,27 +67,22 @@ export function Testimonials() {
       <h2>{t.heading}</h2>
 
       <div className="testimonial-carousel"
-        onTouchStart={(event) => { const point = event.touches[0]; touchStart.current = { x: point.clientX, y: point.clientY }; swiped.current = false; lastManual.current = Date.now(); }}
-        onTouchEnd={(event) => {
-          const start = touchStart.current; touchStart.current = null;
-          if (!start) return;
-          const point = event.changedTouches[0]; const dx = point.clientX - start.x; const dy = point.clientY - start.y;
-          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { swiped.current = true; move(active + (dx < 0 ? 1 : -1)); }
-        }}
-        onClickCapture={(event) => { if (swiped.current) { event.preventDefault(); event.stopPropagation(); swiped.current = false; } }}>
+        {...swipe}>
         {/* PREVIOUS */}
-        <button
+        {count > 1 && !menuOpen && <button
           type="button"
           className="carousel-arrow previous"
           aria-label="Previous customer videos"
           onClick={() => move(active - 1)}
         >
           <ChevronLeft size={32} />
-        </button>
+        </button>}
 
         {/* CAROUSEL */}
         <div className="testimonial-strip">
-          {t.items.map((item: any, i: number) => {
+          {(count === 1 ? [0] : [-4, -3, -2, -1, 0, 1, 2, 3, 4]).map((offset) => {
+            const i = ((active + offset) % count + count) % count;
+            const item = t.items[i];
             const { image, videoId: vid, alt, description } = item;
 
             const currentDescription =
@@ -97,37 +90,16 @@ export function Testimonials() {
                 ? description.trim()
                 : "";
 
-            /*
-             * Calculate position relative to active card.
-             *
-             * Possible visible positions:
-             *
-             * -2 = outer left
-             * -1 = left
-             *  0 = center
-             * +1 = right
-             * +2 = outer right
-             */
-            let offset = (i - active + count) % count;
 
-            if (offset > count / 2) {
-              offset -= count;
-            }
-
-            const absOffset = Math.abs(offset);
-
-            /*
-             * Card scale
-             */
 
             return (
               <button
                 type="button"
-                key={vid || i}
+                key={`testimonial:${active + offset}`}
                 className={offset === 0 ? "testimonial active" : "testimonial"}
                 data-position={offset}
                 tabIndex={offset === 0 ? 0 : -1}
-                aria-hidden={absOffset > 2 ? true : undefined}
+                aria-hidden={Math.abs(offset) > 3 ? true : undefined}
                 aria-label={alt || `Play customer testimonial ${i + 1}`}
                 onClick={() => {
                   /*
@@ -151,7 +123,7 @@ export function Testimonials() {
                 {/* VIDEO THUMBNAIL */}
                 <img
                   className="testimonial-image"
-                  src={image}
+                  src={image || undefined}
                   alt={alt || ""}
                   loading="lazy"
                 />
@@ -159,7 +131,7 @@ export function Testimonials() {
                 {/* YOUTUBE PLAY */}
                 <img
                   className="youtube-play"
-                  src={asset("customer/you-logo.png")}
+                  src={asset("default/you-logo.png")}
                   alt=""
                   aria-hidden="true"
                 />
@@ -175,14 +147,14 @@ export function Testimonials() {
         </div>
 
         {/* NEXT */}
-        <button
+        {count > 1 && !menuOpen && <button
           type="button"
           className="carousel-arrow next"
           aria-label="Next customer videos"
           onClick={() => move(active + 1)}
         >
           <ChevronRight size={32} />
-        </button>
+        </button>}
       </div>
 
       {/* DOTS */}
@@ -192,7 +164,7 @@ export function Testimonials() {
             type="button"
             key={i}
             aria-label={`Customer video ${i + 1}`}
-            aria-current={i === active % count ? "true" : undefined}
+            aria-current={i === ((active % count) + count) % count ? "true" : undefined}
             onClick={() => move(i)}
           />
         ))}
@@ -209,3 +181,6 @@ export function Testimonials() {
     </section>
   );
 }
+
+
+

@@ -82,6 +82,7 @@ export function Fields({
               onClick={() => {
                 const next = blankItem(template[0]);
                 if (path === "deliveryMedia.items") next.type = "photo";
+                if (path === "about.reviews.items") { next.rating = 5; next.date = new Date().toISOString().slice(0, 10); }
                 if (path === "news.items") {
                   next.slug = "news-" + crypto.randomUUID();
                   next.date = new Date().toISOString().slice(0, 10);
@@ -300,6 +301,10 @@ export function Fields({
     );
   }
 
+  if (/^statistics\.items\.\d+$/.test(path) && template && typeof template === "object") return <div className="statistics-item-editor">
+    <div><Fields value={value.image} template="" path={`${path}.image`} onChange={() => {}} /></div>
+    <div className="statistics-item-values"><Fields value={value.value} template={template.value} path={`${path}.value`} onChange={next => onChange({ ...value, value: next })} /><Fields value={value.label} template={template.label} path={`${path}.label`} onChange={next => onChange({ ...value, label: next })} /></div>
+  </div>;
   if (template && typeof template === "object")
     return (
       <div className="field-grid">
@@ -314,8 +319,9 @@ export function Fields({
             if (path === "seo")
               return !["enabled", "socialImage", "favicon"].includes(key);
             if (path === "statistics") return key === "items";
+            if (path === "about.design" && variant !== "home-explore") return !["heroImage", "heroAlt", "heroLabel", "highlightText", "storyLabel", "journeyLabel", "homeButtonLabel", "homeButtonUrl"].includes(key);
             if (path === "about")
-              return ["heading", "text", "image", "alt"].includes(key);
+              return ["enabled", "heading", "text", "image", "alt"].includes(key);
             if (path === "service") return ["heading", "image"].includes(key);
             if (path === "dealerContact")
               return ["name", "address", "phone", "email"].includes(key);
@@ -332,7 +338,7 @@ export function Fields({
                   : variant === "backhoe" ? ["name", "image", "url", "newStyle", ...(value.newStyle ? ["productModel"] : [])] : ["name", "image", "url"]
               ).includes(key);
             if (/^testimonials\.items\.\d+$/.test(path))
-              return ["image", "title", "description", "videoId"].includes(key);
+              return ["image", "description", "videoId"].includes(key);
             if (/^contact\.fields\.\d+$/.test(path)) return key !== "name";
             return true;
           })
@@ -355,7 +361,7 @@ export function Fields({
       </div>
     );
   const name = path.split(".").pop() || "Value";
-  const label = name === "newStyle" ? "Show new product style" : name === "productModel" ? "Product model / series" : /url$/i.test(name)
+  const label = /^statistics\.items\.\d+\.value$/.test(path) ? "Statistics Value" : /^statistics\.items\.\d+\.label$/.test(path) ? "Statistics Label" : path === "about.design.heroHeading" ? "Banner heading" : path === "about.design.heroDescription" ? "Banner subtitle" : path === "about.text" ? "Description" : path === "about.design.homeButtonUrl" ? "Dealer Google Search / Business link" : name === "newStyle" ? "Show new product style" : name === "productModel" ? "Product model / series" : /url$/i.test(name)
     ? title(name.replace(/url$/i, "link"))
     : title(name);
   const id = "field-" + path;
@@ -365,6 +371,8 @@ export function Fields({
   if (/^deliveryMedia\.items\.\d+\.state$/.test(path)) return <div className="field"><label htmlFor={id}>State</label><input id={id} value={dealerState} readOnly /></div>;
   if (name === "videoId")
     return <YouTubeField id={id} value={value} onChange={onChange} />;
+  const statisticIcon = /^statistics\.items\.(\d+)\.image$/.exec(path);
+  if (statisticIcon) return <div className="field statistics-icon-preview"><label>Icon preview</label><img src={`/Asset/Images/Details/globalSprite${Number(statisticIcon[1]) + 1}.png`} alt="Default statistic icon" /></div>;
   if (image || document)
     return (
       <div className="field">
@@ -394,8 +402,9 @@ export function Fields({
         <input
           id={id}
           type="number"
-          min="0"
-          max="1000000"
+          min={/^about\.reviews\.items\./.test(path) ? 1 : 0}
+          max={name === "latitude" ? 90 : name === "longitude" ? 180 : name === "rating" && path.startsWith("about.reviews") ? 5 : 1000000}
+          step={path === "about.reviews.rating" ? 0.1 : ["latitude", "longitude"].includes(name) ? "any" : 1}
           value={value}
           onChange={(e) => onChange(Number(e.target.value))}
         />

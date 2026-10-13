@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { useContent } from "../../services/useContent";
@@ -25,6 +25,29 @@ export function Header() {
   const productsActive = /^\/products(?:\/|$)/.test(location.pathname);
   const dispatch = useAppDispatch();
   const open = useAppSelector((s) => s.ui.menuOpen);
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    let previous = Math.max(0, window.scrollY);
+    let frame = 0;
+    setCompact(false);
+    const update = () => {
+      frame = 0;
+      const y = Math.max(0, window.scrollY);
+      const header = document.querySelector(".original-header");
+      const threshold = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-height")) || 94;
+      if (open || window.innerWidth <= 770 || y <= threshold || header?.querySelector(":focus-visible")) {
+        setCompact(false); previous = y; return;
+      }
+      const delta = y - previous;
+      if (Math.abs(delta) < 12) return;
+      setCompact(delta > 0);
+      previous = y;
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); };
+  }, [location.pathname, open]);
   const utilityLink = (link: any, mobile = false) => {
     const props = {
       className: isActive(link.url) ? "is-active" : undefined,
@@ -39,10 +62,10 @@ export function Header() {
     return <a href={link.url} {...props} target={/^https?:\/\//i.test(link.url) ? "_blank" : undefined} rel={/^https?:\/\//i.test(link.url) ? "noopener noreferrer" : undefined}>{link.label}</a>;
   };
   return (
-    <header className={`original-header ${productsActive ? "products-page-active" : ""}`}>
+    <header className={`original-header ${productsActive ? "products-page-active" : ""}${compact ? " is-compact" : ""}`} onFocusCapture={() => setCompact(false)}>
       {(
         <Link to="/" className="bull-logo">
-          <img src="/Asset/Images/bull-machine-logo.png" alt="BULL" />
+          <img src="/Asset/Images/default/bull-logo.png" alt="BULL" />
         </Link>
       )}
       {n.enabled && (
@@ -64,7 +87,7 @@ export function Header() {
       )}
       {b.dealerLogo && (
         <Link className="dealer-logo" to="/about">
-          <img src={b.dealerLogo} alt={b.dealerAlt} />
+          <img src={b.dealerLogo || undefined} alt={b.dealerAlt} />
         </Link>
       )}
       {n.enabled && (

@@ -38,7 +38,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  padding-right: 21.5%;
+  padding-right: 31.5%;
   gap: 14px;
   position: relative;
   isolation: isolate;
@@ -72,7 +72,7 @@
 .primary-nav {
   height: 60%;
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   align-items: stretch;
   padding-right: 13%;
   isolation: isolate;
@@ -263,4 +263,78 @@
 .original-header .primary-nav > .header-home:is(:hover, :focus-visible, .is-active)::before {
   background: #fbb120;
   opacity: 1;
+}
+.utility-nav a { display:inline-flex; align-items:center; justify-content:center; }
+
+/* Reference scroll behavior: down compacts the header; up restores it. */
+@media(min-width:771px) {
+.original-header { transition:height 450ms cubic-bezier(.22,1,.36,1),background-color 450ms cubic-bezier(.22,1,.36,1),box-shadow 450ms cubic-bezier(.22,1,.36,1); }
+.original-header .utility-nav { transition:height 450ms cubic-bezier(.22,1,.36,1),opacity 220ms ease; }
+.original-header .primary-nav { transition:height 450ms cubic-bezier(.22,1,.36,1); }
+.original-header .bull-logo { transition:width 450ms cubic-bezier(.22,1,.36,1),max-width 450ms cubic-bezier(.22,1,.36,1); }
+.original-header .dealer-logo { transition:max-width 450ms cubic-bezier(.22,1,.36,1); }
+.original-header.is-compact { height:max(46px,calc(var(--header-height) * .65)); background:#fff; box-shadow:0 2px 5px #0002; }
+.original-header.is-compact .utility-nav { height:0; opacity:0; visibility:hidden; pointer-events:none; overflow:hidden; }
+.original-header.is-compact .primary-nav { height:100%; }
+.original-header.is-compact .bull-logo { width:11%; max-width:160px; }
+.original-header.is-compact .dealer-logo { max-width:160px; }
+.original-header .products-mega-panel { transition:top 450ms cubic-bezier(.22,1,.36,1); }
+.original-header.is-compact .products-mega-panel { top:max(46px,calc(var(--header-height) * .65)); }
+}
+@media(prefers-reduced-motion:reduce) { .original-header,.original-header .utility-nav,.original-header .primary-nav,.original-header .bull-logo,.original-header .dealer-logo,.original-header .products-mega-panel { transition:none; } }
+
+
+/* One separator, kept inside the header at every breakpoint. */
+.original-header,.original-header.is-compact { border-bottom:0; box-shadow:none; }
+.original-header::after { content:""; position:absolute; inset:auto 0 0; height:2.5px; background:#414141; z-index:30; pointer-events:none; }
+.original-header > .bull-logo::after,.original-header > .dealer-logo::after { content:none; display:none; }
+.original-header > .bull-logo,.original-header > .dealer-logo { position:relative; height:100%; display:flex; align-items:center; justify-content:center; }
+.original-header .header-centre { display:flex; flex-direction:column; overflow:hidden; }
+.original-header .utility-nav { flex-shrink:0; }
+.original-header .primary-nav { flex:1; min-height:0; }
+.original-header .utility-nav::before { bottom:0; }
+.original-header .primary-nav::before { top:-1px; bottom:0; }
+@media(min-width:771px) {
+.original-header .utility-nav { overflow:hidden; visibility:visible; transition:height 450ms cubic-bezier(.22,1,.36,1),opacity 220ms ease,visibility 0s; }
+.original-header.is-compact .utility-nav { transition:height 450ms cubic-bezier(.22,1,.36,1),opacity 220ms ease,visibility 0s 220ms; }
+.original-header.is-compact .bull-logo { width:13.3%; max-width:260px; }
+.original-header.is-compact .dealer-logo { max-width:215px; }
+.original-header .bull-logo img,.original-header .dealer-logo img { width:100%; max-width:100%; transform:none; transition:width 500ms ease-in-out,transform 500ms ease-in-out; }
+.original-header.is-compact .bull-logo img,.original-header.is-compact .dealer-logo img { width:min(100%,135px); transform:none; }
+}
+@media(min-width:771px) and (max-width:1000px) { .original-header.is-compact .bull-logo { width:clamp(110px,25vw,170px); } }
+@media(min-width:1001px) and (hover:hover) and (pointer:fine) { .original-header .bull-logo:hover img,.original-header .dealer-logo:hover img { transform:translateX(5px); } }
+@media(prefers-reduced-motion:reduce) { .original-header .utility-nav,.original-header.is-compact .utility-nav,.original-header .bull-logo img,.original-header .dealer-logo img { transition:none; } }
+
+@media(max-width:1000px) { .original-header .header-centre { display:none; } }
+
+/* Let the main row fill the header while the utility row collapses. */
+.original-header .header-centre { bottom:0; height:auto; }
+.original-header .primary-nav,.original-header.is-compact .primary-nav { height:auto; flex:1 1 0%; min-height:0; transition:none; }
+.original-header .primary-nav::before { top:-1px; bottom:-1px; }
+@media(min-width:771px) {
+.original-header .utility-nav { height:calc(var(--header-height) * .4); }
+.original-header.is-compact .utility-nav { height:0; }
+}
+/* Explicit row bounds avoid flex/percentage rounding during header transitions. */
+@media(min-width:1001px) {
+.original-header .header-centre { display:block; top:0; bottom:0; height:auto; }
+.original-header .utility-nav { position:absolute; left:0; right:0; top:0; height:calc(var(--header-height) * .4); }
+.original-header .primary-nav,.original-header.is-compact .primary-nav { position:absolute; left:0; right:0; top:calc(var(--header-height) * .4); bottom:0; height:auto; min-height:0; transition:top 450ms cubic-bezier(.22,1,.36,1); }
+.original-header.is-compact .primary-nav { top:0; }
+.original-header .primary-nav::before { top:-1px; bottom:0; }
+}
+@media(prefers-reduced-motion:reduce) { .original-header .primary-nav,.original-header.is-compact .primary-nav { transition:none; } }
+@media(min-width:1001px) {
+.original-header .primary-nav > a,.original-header .primary-nav > .products-menu { height:100%; align-self:stretch; margin-block:0; }
+.original-header .primary-nav > a::before,.original-header .primary-nav .products-menu-trigger::before { top:0; bottom:0; }
+.original-header .primary-nav > a::after,.original-header .primary-nav .products-menu-trigger::after { top:0; bottom:0; width:1px; }
+}
+/* Paint the slanted border with the highlighted tab itself, not a second skewed layer. */
+@media(min-width:1001px) {
+.original-header .primary-nav > a::before,.original-header .primary-nav .products-menu-trigger::before { box-sizing:border-box; border-right:1px solid #777373; }
+.original-header .primary-nav > a:is(:hover,:focus-visible,.is-active)::after,
+.original-header .primary-nav .products-menu-trigger:is(:hover,:focus-visible)::after,
+.original-header .primary-nav .products-menu.is-open .products-menu-trigger::after,
+.original-header.products-page-active .primary-nav .products-menu-trigger::after { display:none; }
 }

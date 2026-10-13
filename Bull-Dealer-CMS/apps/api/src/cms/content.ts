@@ -33,6 +33,12 @@ export const dealerSections = [
 
 const bannerValidationTemplate = bannerTemplate;
 const productValidationTemplate = normalizeEditorSection("products", defaults.products);
+const aboutValidationTemplate = {
+  ...defaults.about,
+  journey: { ...defaults.about.journey, stats: [{ value: "", label: "" }], highlights: [{ title: "", description: "" }] },
+  services: { ...defaults.about.services, items: [{ title: "", description: "" }] },
+  reviews: { ...defaults.about.reviews, items: [{ name: "", date: "", rating: 0, text: "" }] },
+};
 
 export function registry() {
   return sectionKeys.map((key) => ({
@@ -49,7 +55,7 @@ export function registry() {
         ? newsTemplate
         : key === "banners"
           ? bannerValidationTemplate
-          : key === "deliveryMedia" ? deliveryMediaTemplate : key === "contact" ? contactTemplate : key === "products" ? productValidationTemplate : defaults[key],
+          : key === "deliveryMedia" ? deliveryMediaTemplate : key === "contact" ? contactTemplate : key === "products" ? productValidationTemplate : key === "about" ? aboutValidationTemplate : defaults[key],
 
     ...(key === "news" ? { capabilities: newsCapabilities } : {}),
   }));
@@ -202,12 +208,20 @@ export function validateSection(key: string, value: unknown) {
       ? newsTemplate
       : key === "banners"
         ? bannerValidationTemplate
-        : key === "deliveryMedia" ? deliveryMediaTemplate : key === "contact" ? contactTemplate : key === "products" ? productValidationTemplate : defaults[key],
+        : key === "deliveryMedia" ? deliveryMediaTemplate : key === "contact" ? contactTemplate : key === "products" ? productValidationTemplate : key === "about" ? aboutValidationTemplate : defaults[key],
     value,
     key,
   );
 
   const doc = value as any;
+  if (key === "locations" && doc.items.some((item: any) => item.latitude > 90 || item.longitude > 180 || Boolean(item.latitude) !== Boolean(item.longitude)))
+    throw new BadRequestException("Enter both valid latitude and longitude, or leave both at 0 for district pins");
+  if (key === "about") {
+    if (doc.reviews.rating > 5 || doc.reviews.items.some((item: any) => !Number.isInteger(item.rating) || item.rating < 1 || item.rating > 5 || !item.name.trim() || !item.text.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(item.date) || !Number.isFinite(Date.parse(item.date))))
+      throw new BadRequestException("Reviews need a customer name, text, valid date and rating from 1 to 5; overall rating must be 0 to 5");
+    if (doc.journey.stats.some((item: any) => !item.value.trim() || !item.label.trim()) || doc.journey.highlights.some((item: any) => !item.title.trim()) || doc.services.items.some((item: any) => !item.title.trim()))
+      throw new BadRequestException("Complete each journey value/label and service/highlight title");
+  }
   if (key === "deliveryMedia") {
     for (const item of doc.items) {
       if (!["photo", "video"].includes(item.type) || !item.title.trim() || !item.district.trim() || !item.state.trim() || (item.type === "photo" ? !item.image : !/^[A-Za-z0-9_-]{11}$/.test(item.videoId)))
@@ -409,7 +423,7 @@ export function resolveContent(rows: any[]) {
 
   for (const layer of ranks) {
     for (const row of rows.filter((r) => r.layer === layer)) {
-      if (["contact", "products"].includes(row.section_key) && layer !== "COMMON") continue;
+      if (["contact", "products", "aboutBullIndia"].includes(row.section_key) && layer !== "COMMON") continue;
       if (contactSections.includes(row.section_key) && !["DEALER", "OVERRIDE"].includes(layer)) continue;
       result[row.section_key] =
         typeof row.document === "string"
@@ -427,7 +441,7 @@ export function resolveContent(rows: any[]) {
   }
 
   result.contact = { bannerAlt: "Contact Us", ...result.contact };
-  result.locations.items = result.locations.items.slice(0, 1);
+
   result.social = normalizeEditorSection("social", result.social);
   result.news = normalizeNews(result.news);
 
@@ -439,6 +453,8 @@ export function resolveContent(rows: any[]) {
 
   for (const key of [
     "seo",
+    "about",
+    "locations",
     "statistics",
     "products",
     "testimonials",

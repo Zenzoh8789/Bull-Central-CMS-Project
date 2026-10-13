@@ -31,8 +31,7 @@
 }
 .equipment-stage {
   height: 425px;
-  background: url("/Asset/Images/construct/consequipment-bg.jpg") center
-    center/cover;
+  background: #f2f2f2;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -424,3 +423,5 @@
   .equipment-pagination { margin: 0; padding: 0 12px 6px; }
   .equipment-pagination button { width: 24px; height: 28px; }
 }
+.equipment-stage { background-color:#fff; background-image:url("/Asset/Images/default/consequipment-bg.jpg"); background-position:center; background-repeat:no-repeat; background-size:cover; }
+

@@ -4,7 +4,7 @@ import { useAppDispatch } from "../store/hooks";
 import { actions } from "../store/uiSlice";
 
 export function ScrollRestoration() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
   const dispatch = useAppDispatch();
 
   useEffect(() => {
@@ -12,7 +12,7 @@ export function ScrollRestoration() {
     dispatch(actions.closeEnquiry());
 
     if (!hash) {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       return;
     }
 
@@ -48,7 +48,7 @@ export function ScrollRestoration() {
         const section = document.getElementById(id);
 
         if (section) {
-          section.scrollIntoView();
+          section.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
           stop();
         }
       });
@@ -65,7 +65,7 @@ export function ScrollRestoration() {
     timeout = window.setTimeout(stop, 15000);
 
     return stop;
-  }, [pathname, hash, dispatch]);
+  }, [pathname, hash, key, dispatch]);
 
   return null;
 }

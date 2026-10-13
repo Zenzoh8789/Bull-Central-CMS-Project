@@ -11,12 +11,12 @@ export const products = [
   {
     id: "sd76",
     menuLabel: "SD76 - BS5 SUPER SMART",
-    menuImage: "/Asset/Images/nav product/product-sd76-bs4.png",
+    menuImage: "",
     showInMenu: 1,
     menuOrder: 1,
     name: "SD76 Super Smart",
     category: "Backhoe loaders",
-    image: "/images/backhoe.png",
+    image: "",
     tag: "SUPER SMART",
     description:
       "A versatile backhoe loader for demanding digging and loading applications.",
@@ -25,12 +25,12 @@ export const products = [
   {
     id: "hd76",
     menuLabel: "BULL LOADER HD76",
-    menuImage: "/Asset/Images/nav product/bull-loader-hd76-sm.png",
+    menuImage: "",
     showInMenu: 1,
     menuOrder: 2,
     name: "HD76 Loader",
     category: "Backhoe loaders",
-    image: "/images/loader.png",
+    image: "",
     tag: "BUILT FOR THE LOAD",
     description:
       "A capable loading partner for material handling and everyday site work.",
@@ -39,12 +39,12 @@ export const products = [
   {
     id: "av490",
     menuLabel: "SKID STEER – AV490",
-    menuImage: "/Asset/Images/nav product/skid-stree-sm.png",
+    menuImage: "",
     showInMenu: 1,
     menuOrder: 3,
     name: "AV490 Skid Steer",
     category: "Skid steers",
-    image: "/images/skid.png",
+    image: "",
     tag: "COMPACT & CAPABLE",
     description:
       "Compact equipment designed for versatile work in space-conscious environments.",
@@ -58,7 +58,7 @@ export const products = [
     menuOrder: 4,
     name: "Smart Kid",
     category: "Skid steers",
-    image: "/images/smartkid.png",
+    image: "",
     tag: "SMALL SIZE. BIG POSSIBILITIES.",
     description:
       "Explore the compact BULL range for your next specialised application.",

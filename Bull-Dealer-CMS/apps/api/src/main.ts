@@ -1,5 +1,6 @@
 import "./environment";
 import express from "express";
+import { mediaConfig } from "./cms/media.storage";
 import { resolve } from "node:path";
 import "reflect-metadata";
 import { ValidationPipe } from "@nestjs/common";
@@ -18,13 +19,15 @@ async function bootstrap() {
   });
   app.use(
     "/uploads",
-    express.static(resolve(process.env.MEDIA_DIR || "uploads"), {
+    express.static(mediaConfig(process.env).dir, {
       setHeaders: (res) => {
         res.setHeader("X-Content-Type-Options", "nosniff");
         res.setHeader("Content-Security-Policy", "default-src 'none'; sandbox");
       },
     }),
   );
+  // Read-only compatibility for older native-development uploads.
+  if (!process.env.MEDIA_DIR) app.use("/uploads", express.static(resolve("uploads"), { dotfiles: "deny", setHeaders: res => { res.setHeader("X-Content-Type-Options", "nosniff"); res.setHeader("Content-Security-Policy", "default-src 'none'; sandbox"); } }));
   app.use("/api/auth/login", rateLimit({ windowMs: 60000, limit: 10 }));
   if (process.env.NODE_ENV === "production")
     app.getHttpAdapter().getInstance().set("trust proxy", 1);

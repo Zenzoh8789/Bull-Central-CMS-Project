@@ -22,17 +22,17 @@ export function SectionNavigation() {
     };
     const measure = () => {
       const height = window.innerHeight;
-      const header = document.querySelector("header")?.getBoundingClientRect().height || 0;
+      const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-height")) || 74;
       const step = Math.max(1, height - header);
       const end = Math.max(0, document.documentElement.scrollHeight - height);
-      const count = Math.ceil(end / step);
+      const count = Math.min(500, Math.ceil(end / step));
       stops = Array.from({ length: count + 1 }, (_, index) => Math.min(index * step, end));
-      setPositions(stops);
+      setPositions(previous => previous.length === stops.length && previous.every((value,index) => value === stops[index]) ? previous : stops);
       updateActive();
     };
     const schedule = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(measure);
+      if (frame) return;
+      frame = requestAnimationFrame(() => { frame = 0; measure(); });
     };
     const observer = new ResizeObserver(schedule);
     observer.observe(document.body);

@@ -1,3 +1,4 @@
+import { dealerNetwork } from "../site/dealer-network";
 import { sendEnquiryEmail } from "../enquiries/enquiry-mail";
 import { bannerMatches } from "@bull/content/banners";
 import { resolveContent } from "../cms/content";
@@ -122,6 +123,22 @@ export class Repository implements OnModuleDestroy, OnModuleInit {
       if (e instanceof NotFoundException) throw e;
       throw new ServiceUnavailableException("Database unavailable");
     }
+  }
+  async network(host: string) {
+    const site = await this.site(host);
+    if (this.demo) return dealerNetwork(site.dealer, [{ ...site.dealer, active: true }], []);
+    const current = site.dealer as any;
+    const state = String(current.state || current.location || "").trim();
+    const [dealers]: any = await this.pool!.execute(
+      "SELECT id,name,state,district,location,address,active FROM dealers WHERE active=1 AND (id=? OR (?<>'' AND LOWER(TRIM(COALESCE(NULLIF(TRIM(state),''),location)))=LOWER(?)))",
+      [current.id, state, state],
+    );
+    const ids = dealers.map((d: any) => d.id);
+    if (!ids.length) return [];
+    const [live]: any = await this.pool!.execute(
+      `SELECT dealer_id,layer,section_key,document FROM cms_live WHERE dealer_id IN (${ids.map(() => "?").join(",")}) AND section_key IN ('dealerContact','locations') AND layer IN ('DEALER','OVERRIDE')`, ids,
+    );
+    return dealerNetwork(current, dealers, live);
   }
   async save(host: string, dto: EnquiryDto) {
     const site = await this.site(host);

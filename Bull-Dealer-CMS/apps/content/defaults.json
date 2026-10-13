@@ -4,7 +4,7 @@
     "title": "BULL Construction Equipment | Dealer",
     "description": "BULL construction equipment, local sales and service support.",
     "canonical": "",
-    "socialImage": "/Asset/Images/Banner/super-smart-new-banner.webp",
+    "socialImage": "",
     "favicon": "/Asset/Images/favicon.ico",
     "keywords": "",
     "robots": "index, follow",
@@ -17,7 +17,7 @@
   },
   "branding": {
     "enabled": true,
-    "brandLogo": "/Asset/Images/bull-machine-logo.png",
+    "brandLogo": "/Asset/Images/default/bull-logo.png",
     "brandAlt": "BULL",
     "dealerLogo": "",
     "dealerAlt": "Authorised BULL dealer"
@@ -90,7 +90,59 @@
     "image": "",
     "alt": "BULL equipment dealership",
     "buttonLabel": "Read more",
-    "buttonUrl": "https://www.bullindia.com/about-us.php"
+    "buttonUrl": "https://www.bullindia.com/about-us.php",
+    "journey": {
+      "enabled": false,
+      "heading": "Experience that builds trust.",
+      "description": "",
+      "stats": [],
+      "highlights": []
+    },
+    "services": {
+      "enabled": false,
+      "heading": "Support at every step.",
+      "items": []
+    },
+    "network": {
+      "enabled": true,
+      "heading": "Reach Us",
+      "description": ""
+    },
+    "reviews": {
+      "enabled": false,
+      "heading": "RATINGS & REVIEWS",
+      "rating": 0,
+      "reviewUrl": "",
+      "viewAllUrl": "",
+      "items": []
+    },
+    "design": {
+      "heroLabel": "ABOUT OUR DEALERSHIP",
+      "heroHeading": "Built for the work ahead.",
+      "highlightText": "work",
+      "heroDescription": "",
+      "heroImage": "",
+      "heroAlt": "",
+      "storyLabel": "OUR STORY",
+      "storyHeading": "Local roots. Lasting relationships.",
+      "storyText": "",
+      "storyImage": "",
+      "storyAlt": "",
+      "journeyLabel": "OUR JOURNEY",
+      "equipmentLabel": "BULL EQUIPMENT",
+      "locationsLabel": "DEALER LOCATIONS",
+      "locationsHeading": "Find your nearest BULL dealer.",
+      "locationsDescription": "Select a pin or location below to explore our branches.",
+      "selectedLabel": "SELECTED DEALER",
+      "directionsLabel": "Get directions",
+      "contactLabel": "Contact dealer",
+      "ctaEnabled": true,
+      "ctaHeading": "Let’s build your next project.",
+      "ctaButtonLabel": "Talk to our team",
+      "ctaButtonUrl": "/contact",
+      "homeButtonLabel": "Explore",
+      "homeButtonUrl": ""
+    }
   },
   "products": {
     "enabled": true,
@@ -99,12 +151,12 @@
         "id": "sd76",
         "name": "SD76 BS5 - SUPER SMART",
         "category": "Backhoe loaders",
-        "image": "/Asset/Images/construct/SD76_bs4.png",
+        "image": "",
         "tag": "BULL EQUIPMENT",
         "description": "Contact your dealer for equipment specifications and availability.",
         "url": "https://www.bullindia.com/bull-sd76-bs5-super-smart.php",
         "menuLabel": "SD76 - BS5 SUPER SMART",
-        "menuImage": "/Asset/Images/nav product/product-sd76-bs4.png",
+        "menuImage": "",
         "showInMenu": true,
         "menuOrder": 1
       },
@@ -112,12 +164,12 @@
         "id": "hd76",
         "name": "Bull LOADER - HD76",
         "category": "Backhoe loaders",
-        "image": "/Asset/Images/construct/HD76-loader.png",
+        "image": "",
         "tag": "BULL EQUIPMENT",
         "description": "Contact your dealer for equipment specifications and availability.",
         "url": "https://www.bullindia.com/bull-hd-76-loader.php",
         "menuLabel": "BULL LOADER HD76",
-        "menuImage": "/Asset/Images/nav product/bull-loader-hd76-sm.png",
+        "menuImage": "",
         "showInMenu": true,
         "menuOrder": 2
       },
@@ -125,12 +177,12 @@
         "id": "av490",
         "name": "Bull Skid Steer AV490",
         "category": "Skid steers",
-        "image": "/Asset/Images/construct/SKid (2).png",
+        "image": "",
         "tag": "BULL EQUIPMENT",
         "description": "Contact your dealer for equipment specifications and availability.",
         "url": "https://www.bullindia.com/bull-skid-steer-av490.php",
         "menuLabel": "SKID STEER – AV490",
-        "menuImage": "/Asset/Images/nav product/skid-stree-sm.png",
+        "menuImage": "",
         "showInMenu": true,
         "menuOrder": 3
       },
@@ -138,7 +190,7 @@
         "id": "smartkid",
         "name": "Bull Smart Kid",
         "category": "Skid steers",
-        "image": "/Asset/Images/construct/Smartkid.png",
+        "image": "",
         "tag": "BULL EQUIPMENT",
         "description": "Contact your dealer for equipment specifications and availability.",
         "url": "https://www.bullindia.com/",
@@ -168,7 +220,7 @@
   },
   "equipment": {
     "enabled": true,
-    "background": "/Asset/Images/construct/consequipment-bg.jpg",
+    "background": "",
     "categories": [
       {
         "id": "construct",
@@ -189,7 +241,7 @@
   "service": {
     "enabled": true,
     "heading": "SERVICES & SPARE PARTS",
-    "image": "/Asset/Images/Service.png",
+    "image": "",
     "alt": "Service and Spare Parts Banner",
     "url": "https://www.bullindia.com/register.php"
   },
@@ -198,42 +250,42 @@
     "heading": "SUCCESSFUL CUSTOMERS TESTIMONIAL",
     "items": [
       {
-        "image": "/Asset/Images/customer/thumbnail1.jpg",
+        "image": "",
         "alt": "BULL customer testimonial 1",
         "videoId": "m2VSTjDi0nA",
         "title": "",
         "description": ""
       },
       {
-        "image": "/Asset/Images/customer/thumbnai2.jpg",
+        "image": "",
         "alt": "BULL customer testimonial 2",
         "videoId": "z1V7sK82iDc",
         "title": "",
         "description": ""
       },
       {
-        "image": "/Asset/Images/customer/thumbnail3.jpg",
+        "image": "",
         "alt": "BULL customer testimonial 3",
         "videoId": "GBsTrkKWsA4",
         "title": "",
         "description": ""
       },
       {
-        "image": "/Asset/Images/customer/thumbnail4.jpg",
+        "image": "",
         "alt": "BULL customer testimonial 4",
         "videoId": "W61SVQl3wtE",
         "title": "",
         "description": ""
       },
       {
-        "image": "/Asset/Images/customer/thumbnail5.jpg",
+        "image": "",
         "alt": "BULL customer testimonial 5",
         "videoId": "fzi0q8BRVVU",
         "title": "",
         "description": ""
       },
       {
-        "image": "/Asset/Images/customer/thumbnail6.jpg",
+        "image": "",
         "alt": "BULL customer testimonial 6",
         "videoId": "N7m2KzENATk",
         "title": "",
@@ -251,7 +303,7 @@
   "contact": {
     "enabled": true,
     "bannerAlt": "Contact Us",
-    "banner": "/Asset/Images/contact-us/contact-us-banner.jpg",
+    "banner": "",
     "heading": "SEND ENQUIRY",
     "intro": "Please fill up the below rows and Submit your Enquiry.",
     "submitLabel": "Submit",
@@ -316,7 +368,11 @@
         "address": "Confirm dealer address before publishing.",
         "phone": "",
         "email": "",
-        "mapUrl": ""
+        "mapUrl": "",
+        "latitude": 0,
+        "longitude": 0,
+        "state": "",
+        "district": ""
       },
       {
         "enabled": true,
@@ -325,7 +381,11 @@
         "address": "B-1003, 10th Floor, Urbtech Trade Centre, B-35, Sector-132, Adjacent DPS School, Noida - 201 304, Uttar Pradesh",
         "phone": "+91 120 - 475 1333, +91 9312069285",
         "email": "dro@bullmachine.com",
-        "mapUrl": "https://www.google.com/maps?q=BULL+MACHINES+Noida&output=embed"
+        "mapUrl": "https://www.google.com/maps?q=BULL+MACHINES+Noida&output=embed",
+        "latitude": 0,
+        "longitude": 0,
+        "state": "",
+        "district": ""
       },
       {
         "enabled": true,
@@ -334,7 +394,11 @@
         "address": "S.F. No. 41, Kangeyampalayam Post, Trichy Road, Sulur, Coimbatore - 641 401, INDIA.",
         "phone": "+91 88832 88832, +91 98426 70184",
         "email": "sales@bullmachine.com",
-        "mapUrl": "https://www.google.com/maps?q=BULL+MACHINES+Plant+2+Sulur&output=embed"
+        "mapUrl": "https://www.google.com/maps?q=BULL+MACHINES+Plant+2+Sulur&output=embed",
+        "latitude": 0,
+        "longitude": 0,
+        "state": "",
+        "district": ""
       }
     ]
   },
@@ -365,7 +429,7 @@
     "enabled": true,
     "contactHeading": "Contact us",
     "copyright": "All Rights Reserved Bull Machines",
-    "image": "/Asset/Images/Foot/footer.png",
+    "image": "",
     "imageAlt": "BULL Machines",
     "groups": [
       {
@@ -544,5 +608,14 @@
     "heading": "Delivery media gallery",
     "description": "Customer handovers, photos and videos",
     "items": []
+  },
+  "aboutBullIndia": {
+    "enabled": true,
+    "heading": "Discover BULL construction equipment.",
+    "text": "Explore BULL construction equipment and connect with its dealer network across India.",
+    "image": "",
+    "alt": "BULL construction equipment",
+    "buttonLabel": "Explore BULL",
+    "buttonUrl": "https://www.bullindia.com/"
   }
 }

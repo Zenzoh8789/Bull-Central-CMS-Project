@@ -25,7 +25,7 @@ export function ProductDetailsPage() {
     <section className="product-details-page route-page content-width">
       <Link to="/products">← All products</Link>
       <div className="product-details-grid">
-        <img src={product.image} alt={product.name} />
+        <img src={product.image || undefined} alt={product.name} />
         <div>
           <p>{product.category}</p>
           {product.tag && <p>{product.tag}</p>}

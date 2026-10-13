@@ -1,3 +1,4 @@
+import { useAppSelector } from "../store/hooks";
 import { useEffect, useRef } from "react";
 
 export function useVisibleAutoplay(
@@ -5,6 +6,7 @@ export function useVisibleAutoplay(
   delay: number,
   enabled: boolean,
 ) {
+  const menuOpen = useAppSelector(state => state.ui.menuOpen);
   const sectionRef = useRef<HTMLElement>(null);
   const advanceRef = useRef(advance);
 
@@ -15,7 +17,7 @@ export function useVisibleAutoplay(
   useEffect(() => {
     const section = sectionRef.current;
 
-    if (!section || !enabled) return;
+    if (!section || !enabled || menuOpen) return;
     if (!Number.isFinite(delay) || delay <= 0) return;
 
     const motion = window.matchMedia(
@@ -57,7 +59,7 @@ export function useVisibleAutoplay(
       document.removeEventListener("visibilitychange", sync);
       motion.removeEventListener("change", sync);
     };
-  }, [delay, enabled]);
+  }, [delay, enabled, menuOpen]);
 
   return sectionRef;
 }

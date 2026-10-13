@@ -12,7 +12,16 @@ export function SectionWorkspace({
   onStateChange: (state: EditorState) => void;
 }) {
   const options =
-    section === "products"
+    section === "about"
+      ? [
+          { key: "intro", label: "Home introduction", section: "about" },
+          { key: "design", label: "About page design & labels", section: "about" },
+          { key: "journey", label: "Journey & experience", section: "about" },
+          { key: "services", label: "Services", section: "about" },
+          { key: "network", label: "Reach Us", section: "about" },
+          { key: "reviews", label: "Ratings & reviews", section: "about" },
+        ]
+      : section === "products"
       ? [
           { key: "backhoe", label: "Backhoe catalogue", section: "products" },
           { key: "skid", label: "Skid steer catalogue", section: "products" },

@@ -49,6 +49,7 @@ const bannerTemplate = {
       url: "",
       title: "",
       images: [""],
+      imageAlts: [""],
       states: ["ALL"],
       enabled: true,
     },
@@ -72,6 +73,7 @@ function normalizeBanners(value) {
             ? [item.image]
             : []
           : item.images,
+      imageAlts: item.imageAlts === undefined ? (Array.isArray(item.images) ? item.images : item.image ? [item.image] : []).map(() => item.title || item.alt || "Banner") : item.imageAlts,
       states: item.states === undefined ? ["ALL"] : item.states,
     };
   });
@@ -98,7 +100,7 @@ function bannerSlides(config) {
   return (normalizeBanners(config)?.items || [])
     .filter((item) => item.enabled !== false)
     .flatMap((item) =>
-      item.images.map((image) => ({ image, alt: item.title || item.alt })),
+      item.images.map((image, index) => ({ image, alt: item.imageAlts?.[index] || item.title || item.alt })).filter(slide => typeof slide.image === "string" && slide.image.trim()),
     );
 }
 export {

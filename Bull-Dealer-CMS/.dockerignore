@@ -11,3 +11,5 @@ reference.html
 docs/reference
 uploads
 *.zip
+
+**/uploads
