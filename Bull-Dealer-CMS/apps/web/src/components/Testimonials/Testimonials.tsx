@@ -1,3 +1,4 @@
+import defaultContent from "@bull/content";
 import { useCarouselSwipe } from "../../hooks/useCarouselSwipe";
 import { useAppSelector } from "../../store/hooks";
 import { useVisibleAutoplay } from "../../hooks/useVisibleAutoplay";
@@ -15,6 +16,7 @@ type OpenVideo = {
 
 export function Testimonials() {
   const { testimonials: t } = useContent();
+  const subtitle = t.subtitle ?? defaultContent.testimonials.subtitle;
   const menuOpen = useAppSelector(state => state.ui.menuOpen);
 
   const [active, setActive] = useState(0);
@@ -64,8 +66,7 @@ export function Testimonials() {
       }}
     >
       {/* HEADING */}
-      <h2>{t.heading}</h2>
-
+      <header className="testimonials-intro"><h2>{t.heading}</h2>{subtitle && <p className="testimonials-subtitle">{subtitle}</p>}</header>
       <div className="testimonial-carousel"
         {...swipe}>
         {/* PREVIOUS */}

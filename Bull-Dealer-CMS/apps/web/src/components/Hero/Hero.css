@@ -30,9 +30,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 15px;
-  font-size: clamp(12px, 0.95vw, 18px);
-  font-weight: 500;
+  padding: 8px 13px;
+  font-size: 16px;
 }
 .scroll-down svg {
   fill: #111;
@@ -115,4 +114,22 @@
 
 @media (max-width: 998px) {
   .hero .scroll-down, .scroll-down { display: none; }
+}
+
+@media (min-width: 999px) {
+  .banner-slides {
+    height: var(--desktop-banner-height);
+    aspect-ratio: auto;
+  }
+  .banner-image { object-fit: cover; }
+  .banner .scroll-down {
+    bottom: 0;
+    gap: 16px;
+    background: #ffbf00;
+    color: #10131c;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .banner .scroll-down:hover { background: #ffcf32; }
+  .banner .scroll-down svg { width: 18px; height: 18px; fill: none; }
 }

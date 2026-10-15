@@ -95,8 +95,7 @@
       "enabled": false,
       "heading": "Experience that builds trust.",
       "description": "",
-      "stats": [],
-      "highlights": []
+      "stats": []
     },
     "services": {
       "enabled": false,
@@ -248,6 +247,7 @@
   "testimonials": {
     "enabled": true,
     "heading": "SUCCESSFUL CUSTOMERS TESTIMONIAL",
+    "subtitle": "See BULL equipment at work through our customers’ stories. Hear how the right machine and dependable service help them take on demanding jobs with confidence.",
     "items": [
       {
         "image": "",
@@ -613,7 +613,7 @@
     "enabled": true,
     "heading": "Discover BULL construction equipment.",
     "text": "Explore BULL construction equipment and connect with its dealer network across India.",
-    "image": "",
+    "image": "/Asset/Images/default/bull-sd76-all-new.webp",
     "alt": "BULL construction equipment",
     "buttonLabel": "Explore BULL",
     "buttonUrl": "https://www.bullindia.com/"

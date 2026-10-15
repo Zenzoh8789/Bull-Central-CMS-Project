@@ -35,13 +35,13 @@ const bannerValidationTemplate = bannerTemplate;
 const productValidationTemplate = normalizeEditorSection("products", defaults.products);
 const aboutValidationTemplate = {
   ...defaults.about,
-  journey: { ...defaults.about.journey, stats: [{ value: "", label: "" }], highlights: [{ title: "", description: "" }] },
+  journey: { ...defaults.about.journey, stats: [{ value: "", label: "", caption: "" }] },
   services: { ...defaults.about.services, items: [{ title: "", description: "" }] },
   reviews: { ...defaults.about.reviews, items: [{ name: "", date: "", rating: 0, text: "" }] },
 };
 
 export function registry() {
-  return sectionKeys.map((key) => ({
+  return sectionKeys.filter(key => key !== "aboutBullIndia").map((key) => ({
     key,
 
     label: key.replace(/([A-Z])/g, " $1").replace(/^./, (s) => s.toUpperCase()),
@@ -62,9 +62,7 @@ export function registry() {
 }
 
 export function validateSection(key: string, value: unknown) {
-  if (!sectionKeys.includes(key)) {
-    throw new BadRequestException("Unknown CMS section");
-  }
+  if (!sectionKeys.includes(key)) { throw new BadRequestException("Unknown CMS section"); }
 
   if (key === "news") {
     value = normalizeNews(value);
@@ -219,7 +217,7 @@ export function validateSection(key: string, value: unknown) {
   if (key === "about") {
     if (doc.reviews.rating > 5 || doc.reviews.items.some((item: any) => !Number.isInteger(item.rating) || item.rating < 1 || item.rating > 5 || !item.name.trim() || !item.text.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(item.date) || !Number.isFinite(Date.parse(item.date))))
       throw new BadRequestException("Reviews need a customer name, text, valid date and rating from 1 to 5; overall rating must be 0 to 5");
-    if (doc.journey.stats.some((item: any) => !item.value.trim() || !item.label.trim()) || doc.journey.highlights.some((item: any) => !item.title.trim()) || doc.services.items.some((item: any) => !item.title.trim()))
+    if (doc.journey.stats.some((item: any) => !item.value.trim() || !item.label.trim()) || doc.services.items.some((item: any) => !item.title.trim()))
       throw new BadRequestException("Complete each journey value/label and service/highlight title");
   }
   if (key === "deliveryMedia") {
@@ -442,7 +440,7 @@ export function resolveContent(rows: any[]) {
 
   result.contact = { bannerAlt: "Contact Us", ...result.contact };
 
-  result.social = normalizeEditorSection("social", result.social);
+  result.aboutBullIndia = structuredClone(defaults.aboutBullIndia); result.social = normalizeEditorSection("social", result.social);
   result.news = normalizeNews(result.news);
 
   /**

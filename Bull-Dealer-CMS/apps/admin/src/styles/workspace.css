@@ -537,3 +537,5 @@
     max-height: calc(100dvh - 32px);
   }
 }
+
+.purpose-testimonials > .field-grid > div:has(> .field > #field-testimonials\.subtitle) { background: #fffcf1; border-radius: 10px; padding: 12px; }

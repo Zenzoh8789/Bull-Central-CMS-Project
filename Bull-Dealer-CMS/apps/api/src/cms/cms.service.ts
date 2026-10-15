@@ -524,8 +524,8 @@ export class CmsService {
     )
       throw new BadRequestException("removeOverride must be boolean");
     const { layer, section } = body;
-    if (section === "aboutBullIndia" && layer !== "COMMON")
-      throw new BadRequestException("About BULL India can only be edited in Common selection");
+    if (section === "aboutBullIndia")
+      throw new BadRequestException("About BULL India uses fixed default content");
     if (section === "products" && layer !== "COMMON")
       throw new BadRequestException("Products can only be edited in Common selection");
     if (section === "contact" && layer !== "COMMON")
@@ -721,8 +721,8 @@ export class CmsService {
       throw new NotFoundException("Draft not found");
     for (const d of drafts) {
       assertScope(actor, d.layer, d.owner_id);
-      if (d.section_key === "aboutBullIndia" && d.layer !== "COMMON")
-        throw new BadRequestException("About BULL India can only be published from Common selection");
+      if (d.section_key === "aboutBullIndia")
+        throw new BadRequestException("About BULL India uses fixed default content");
       if (d.section_key === "products" && d.layer !== "COMMON")
         throw new BadRequestException("Products can only be published from Common selection");
       if (d.section_key === "contact" && d.layer !== "COMMON")

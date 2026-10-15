@@ -16,7 +16,6 @@ export const contentSections = [
   { key: "banners", label: "Banners", icon: Images },
   { key: "statistics", label: "Statistics", icon: BarChart3 },
   { key: "about", label: "Dealer About us", icon: Info },
-  { key: "aboutBullIndia", label: "About BULL India", icon: Info },
   { key: "products", label: "Products", icon: Box },
   { key: "service", label: "Service", icon: Settings },
   { key: "testimonials", label: "Videos & testimonials", icon: Video },

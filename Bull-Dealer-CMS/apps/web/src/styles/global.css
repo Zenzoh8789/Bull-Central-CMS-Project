@@ -157,3 +157,126 @@ button:disabled {
     animation: none !important;
   }
 }
+
+:root { --desktop-banner-height: min(calc(100vw / 2.1), calc(100dvh - var(--header-height))); }
+
+/* Shared Home and About Us scroll button appearance. */
+body .banner .scroll-down,
+body .about-editorial-hero .about-scroll-down {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 13px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: #ffbf00;
+  color: #10131c;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: none;
+}
+body .banner .scroll-down svg,
+body .about-editorial-hero .about-scroll-down svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+body .banner .scroll-down:hover,
+body .about-editorial-hero .about-scroll-down:hover { background: #ffcf32; }
+body .banner .scroll-down:focus-visible,
+body .about-editorial-hero .about-scroll-down:focus-visible {
+  outline: 3px solid #10131c;
+  outline-offset: 4px;
+}
+@media (max-width: 998px) {
+  body .banner .scroll-down,
+  body .about-editorial-hero .about-scroll-down { display: none; }
+}
+/* Solid scroll arrows and motion shared by both banners. */
+body .banner .scroll-down svg,
+body .about-editorial-hero .about-scroll-down svg { display: none; }
+body .banner .scroll-down::after,
+body .about-editorial-hero .about-scroll-down::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid currentColor;
+  animation: scroll-arrow-bounce 1.6s ease-in-out infinite;
+}
+body .banner .scroll-down,
+body .about-editorial-hero .about-scroll-down {
+  transition: background-color 200ms ease, color 200ms ease;
+}
+body .banner .scroll-down:hover,
+body .about-editorial-hero .about-scroll-down:hover {
+  background: #ed0000;
+  color: #fff;
+}
+@keyframes scroll-arrow-bounce {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body .banner .scroll-down,
+  body .about-editorial-hero .about-scroll-down { transition: none; }
+  body .banner .scroll-down::after,
+  body .about-editorial-hero .about-scroll-down::after { animation: none; }
+}
+/* Consistent hover motion for every carousel arrow. */
+body :is(.products-menu-arrow, .equipment-arrow, .bucket-options-arrow, .carousel-arrow) svg {
+  transition: transform 240ms ease;
+}
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+  body :is(.products-menu-arrow, .equipment-arrow, .bucket-options-arrow, .carousel-arrow):hover {
+    background: transparent;
+    color: #ed0000;
+  }
+  body :is(.products-menu-arrow, .equipment-arrow, .bucket-options-arrow, .carousel-arrow).previous:hover svg {
+    transform: translateX(-3px) scale(1.08);
+  }
+  body :is(.products-menu-arrow, .equipment-arrow, .bucket-options-arrow, .carousel-arrow).next:hover svg {
+    transform: translateX(3px) scale(1.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body :is(.products-menu-arrow, .equipment-arrow, .bucket-options-arrow, .carousel-arrow) svg {
+    transition: none;
+    transform: none !important;
+  }
+}
+/* Shared section title typography, matching Skid Steers at every breakpoint. */
+body :is(.equipment-heading h2, .bucket-options-heading h2, .testimonials .testimonials-intro h2, .news h2) {
+  font-family: "Poppins", sans-serif;
+  font-size: 41.92px;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.2;
+  color: #111;
+}
+@media (max-width: 1024px) {
+  body :is(.equipment-heading h2, .bucket-options-heading h2, .testimonials .testimonials-intro h2, .news h2) { font-size: 35px; }
+}
+@media (max-width: 770px) {
+  body :is(.equipment-heading h2, .bucket-options-heading h2, .testimonials .testimonials-intro h2, .news h2) { font-size: 30.8px; }
+}
+@media (max-width: 600px) {
+  body :is(.equipment-heading h2, .bucket-options-heading h2, .testimonials .testimonials-intro h2, .news h2) { font-size: 23.8px; font-weight: 600; }
+}
+@media (max-width: 500px) {
+  body :is(.equipment-heading h2, .bucket-options-heading h2, .testimonials .testimonials-intro h2, .news h2) { font-size: 22.4px; }
+}

@@ -104,7 +104,7 @@
   transition-delay: 120ms;
 }
 .products-menu-card img {
-  height: clamp(105px, 7.5vw, 155px);
+ height: clamp(200px, 11vw, 220px);
   width: 100%;
   object-fit: contain;
 }
@@ -262,10 +262,12 @@
 
 
 /* Transparent arrow controls with desktop icon motion. */
-.products-menu-arrow, .products-menu-arrow:hover, .products-menu-arrow:focus, .products-menu-arrow:active { background: transparent !important; box-shadow: none; }
+.products-menu-arrow { background: transparent; box-shadow: none; }
 .products-menu-arrow svg { transition: transform 240ms ease; }
 @media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
  .products-menu-arrow.previous:not(:disabled):hover svg { transform: translateX(-3px) scale(1.08); }
  .products-menu-arrow.next:not(:disabled):hover svg { transform: translateX(3px) scale(1.08); }
 }
 @media (prefers-reduced-motion: reduce) { .products-menu-arrow svg { transition: none; transform: none !important; } }
+
+.products-menu-arrow:hover { background-color: transparent; color: #ed0000; }

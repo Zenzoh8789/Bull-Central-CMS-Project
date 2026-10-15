@@ -404,7 +404,7 @@
 }
 
 /* Transparent arrow controls with desktop icon motion. */
-.equipment-arrow, .equipment-arrow:hover, .equipment-arrow:focus, .equipment-arrow:active { background: transparent !important; box-shadow: none; }
+.equipment-arrow { background: transparent; box-shadow: none; }
 .equipment-arrow svg { transition: transform 240ms ease; }
 @media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
  .equipment-arrow.previous:not(:disabled):hover svg { transform: translateX(-3px) scale(1.08); }
@@ -417,7 +417,7 @@
 @media (max-width: 767.98px) {
   .equipment-carousel .equipment-options { padding: 8px 0 0; }
   .equipment-option { padding: 0 9px 4px; }
-  .equipment-option .machine-select img { display: block; height: 144px; margin: 0 auto 8px; }
+  .equipment-option .machine-select img { display: block; width: 100%; height: clamp(190px, 50vw, 280px); object-fit: contain; margin: 0 auto 8px; }
   .equipment-option .machine-select span { min-height: 0; }
   .equipment-option .machine-select .product-launch-name { margin: 5px 0 3px; }
   .equipment-pagination { margin: 0; padding: 0 12px 6px; }
@@ -425,3 +425,7 @@
 }
 .equipment-stage { background-color:#fff; background-image:url("/Asset/Images/default/consequipment-bg.jpg"); background-position:center; background-repeat:no-repeat; background-size:cover; }
 
+
+.equipment-arrow:hover { background-color: transparent; color: #ed0000; }
+
+.equipment-arrow:disabled:hover { color: #ed0000; opacity: 1; }

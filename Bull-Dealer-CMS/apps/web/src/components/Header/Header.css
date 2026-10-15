@@ -338,3 +338,17 @@
 .original-header .primary-nav .products-menu.is-open .products-menu-trigger::after,
 .original-header.products-page-active .primary-nav .products-menu-trigger::after { display:none; }
 }
+
+/* Position menu items within the angled bars as in the reference. */
+@media (min-width: 1001px) {
+  .original-header .utility-nav {
+    justify-content: flex-end;
+    padding-left: 0;
+    padding-right: 23%;
+  }
+  .original-header .primary-nav {
+    justify-content: flex-end;
+    padding-left: 0;
+    padding-right: 15%;
+  }
+}

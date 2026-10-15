@@ -248,3 +248,52 @@
     transition: none;
   }
 }
+/* Keep descriptions outside the player so footage and controls stay visible. */
+.video-dialog { max-height: calc(100dvh - 48px); overflow-y: auto; }
+.video-dialog-description { color: #eee; font-size: 14px; line-height: 1.6; }
+.video-dialog-description summary { padding: 12px 8px; cursor: pointer; color: #fbb120; }
+.video-dialog-description summary:focus-visible { outline: 2px solid #fbb120; outline-offset: -2px; }
+.video-dialog-description-text { max-height: 180px; overflow-y: auto; padding: 0 8px 12px; }
+.video-dialog-description-text p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 599px) { .video-dialog { max-height: calc(100dvh - 20px); } }
+/* Custom scrollbars for the dialog and expanded description. */
+.video-dialog,
+.video-dialog-description-text {
+  scrollbar-width: thin;
+  scrollbar-color: #b88420 #171717;
+  scrollbar-gutter: stable;
+}
+.video-dialog::-webkit-scrollbar,
+.video-dialog-description-text::-webkit-scrollbar { width: 7px; height: 7px; }
+.video-dialog::-webkit-scrollbar-track,
+.video-dialog-description-text::-webkit-scrollbar-track { background: #171717; border-radius: 8px; }
+.video-dialog::-webkit-scrollbar-thumb,
+.video-dialog-description-text::-webkit-scrollbar-thumb {
+  background: #b88420;
+  border: 2px solid #171717;
+  border-radius: 8px;
+}
+.video-dialog::-webkit-scrollbar-thumb:hover,
+.video-dialog-description-text::-webkit-scrollbar-thumb:hover { background: #fbb120; }
+.video-dialog::-webkit-scrollbar-button,
+.video-dialog-description-text::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+.video-dialog::-webkit-scrollbar-corner,
+.video-dialog-description-text::-webkit-scrollbar-corner { background: #171717; }
+.video-dialog,
+.video-dialog-description-text {
+  scroll-behavior: smooth;
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+}
+.video-dialog::-webkit-scrollbar-button:single-button,
+.video-dialog-description-text::-webkit-scrollbar-button:single-button,
+.video-dialog::-webkit-scrollbar-button:double-button,
+.video-dialog-description-text::-webkit-scrollbar-button:double-button {
+  display: none;
+  width: 0;
+  height: 0;
+  background: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .video-dialog, .video-dialog-description-text { scroll-behavior: auto; }
+}

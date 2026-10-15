@@ -382,3 +382,6 @@
   .news-slide-dots button,.news-slide-dots span { width:8px; height:8px; }
 }
 @media(prefers-reduced-motion:reduce) { .news-slide-dots button,.news-slide-dots span { transition:none; } }
+@media (max-width: 500px) {
+  .news h2 { font-size: 22.4px; }
+}

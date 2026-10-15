@@ -1,3 +1,4 @@
+import defaultContent from "@bull/content";
 import { DealerStateMap } from "../../components/DealerStateMap/DealerStateMap";
 import { useState } from "react";
 import {
@@ -5,13 +6,15 @@ import {
   Phone,
   Mail,
   ArrowUpRight,
-  Handshake,
   Wrench,
   Settings,
   Landmark,
   Tractor,
+  Coins,
+  Construction,
   CalendarDays,
   ArrowRight,
+  ChevronDown,
 } from "lucide-react";
 import { useContent } from "../../services/useContent";
 import { useDealerNetworkQuery, useSiteQuery } from "../../services/siteApi";
@@ -38,7 +41,7 @@ const external = { target: "_blank", rel: "noopener noreferrer" };
 export function AboutPage() {
   const content = useContent();
   const a = content.about;
-  const bull = content.aboutBullIndia;
+  const bull = defaultContent.aboutBullIndia;
   const design = a?.design || {};
   const { data: site } = useSiteQuery();
   const network = useDealerNetworkQuery(undefined, {
@@ -51,7 +54,7 @@ export function AboutPage() {
   const reviews = a.reviews;
   const locations = network.data || [];
   const current = locations.find((d) => d.id === selected) || locations[0];
-  const serviceIcons = [Tractor, Settings, Wrench, Landmark];
+  const serviceIcons = [Construction, Coins, Wrench, Landmark];
   return (
     <div className="about-page">
       <section className="about-hero about-editorial-hero">
@@ -90,8 +93,9 @@ export function AboutPage() {
           src="/Asset/Images/default/about-bull-banner.png"
           alt="BULL backhoe loader at a construction site"
         />
+        <button type="button" className="about-scroll-down" onClick={() => { const target = document.getElementById("about-story"); if (!target) return; const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; const headerHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-height")) || 0; const top = target.getBoundingClientRect().top + window.scrollY - headerHeight - 16; target.focus({ preventScroll: true }); window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" }); }}>Scroll Down <ChevronDown size={18} aria-hidden="true" /></button>
       </section>
-      <section className="about-width about-story">
+      <section id="about-story" className="about-width about-story" tabIndex={-1}>
         <div>
           <span className="about-eyebrow">OUR STORY</span>
           <h2>{design.storyHeading}</h2>
@@ -105,41 +109,21 @@ export function AboutPage() {
           />
         )}
       </section>
-      {journey?.enabled &&
-        (journey.stats.length > 0 ||
-          journey.highlights.length > 0 ||
-          journey.description) && (
-          <section className="about-section about-width">
-            <span className="about-eyebrow">OUR JOURNEY</span>
+      {journey?.enabled && journey.stats.length > 0 && (
+          <section className="about-section about-width about-journey-section">
+            <span className="about-eyebrow">{design.journeyLabel || "OUR JOURNEY"}</span>
             <h2>{journey.heading}</h2>
-            {journey.description && (
-              <p className="about-description">{journey.description}</p>
-            )}
             {journey.stats.length > 0 && (
               <div className="about-metrics">
                 {journey.stats.map((s: any, i: number) => (
                   <div key={i}>
                     <span className="about-metric-icon">
-                      {i === 0 ? <CalendarDays /> : <Tractor />}
+                      {i === 0 ? <CalendarDays /> : i === 1 ? <Tractor /> : <Construction />}
                     </span>
                     <div>
                       <span className="about-metric-label">{s.label}</span>
                       <strong>{s.value}</strong>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-            {journey.highlights.length > 0 && (
-              <div className="about-highlights">
-                {journey.highlights.map((item: any, i: number) => (
-                  <div key={i}>
-                    <span className="about-icon">
-                      {i % 2 ? <Wrench /> : <Handshake />}
-                    </span>
-                    <div>
-                      <h3>{item.title}</h3>
-                      <p>{item.description}</p>
+                      {s.caption && <span className="about-metric-caption">{s.caption}</span>}
                     </div>
                   </div>
                 ))}

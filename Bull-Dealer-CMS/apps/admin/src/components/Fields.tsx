@@ -310,6 +310,7 @@ export function Fields({
       <div className="field-grid">
         {Object.keys(template)
           .filter((key) => {
+            if (path === "about.journey" && (key === "description" || key === "highlights")) return false;
             if (/^deliveryMedia\.items\.\d+$/.test(path)) return key !== "videoId" || value.type === "video";
             if (/^news\.items\.\d+$/.test(path)) return key !== "slug";
             if (path === "branding") return key === "dealerLogo";
@@ -345,7 +346,7 @@ export function Fields({
           .map((key) => (
             <div
               key={key}
-              className={typeof template[key] === "object" ? "wide" : ""}
+              className={typeof template[key] === "object" || (path === "testimonials" && key === "subtitle") ? "wide" : ""}
             >
               <Fields
                 value={value?.[key]}
@@ -361,7 +362,7 @@ export function Fields({
       </div>
     );
   const name = path.split(".").pop() || "Value";
-  const label = /^statistics\.items\.\d+\.value$/.test(path) ? "Statistics Value" : /^statistics\.items\.\d+\.label$/.test(path) ? "Statistics Label" : path === "about.design.heroHeading" ? "Banner heading" : path === "about.design.heroDescription" ? "Banner subtitle" : path === "about.text" ? "Description" : path === "about.design.homeButtonUrl" ? "Dealer Google Search / Business link" : name === "newStyle" ? "Show new product style" : name === "productModel" ? "Product model / series" : /url$/i.test(name)
+  const label = /^about\.journey\.stats\.\d+\.value$/.test(path) ? "Value" : /^about\.journey\.stats\.\d+\.label$/.test(path) ? "Heading" : /^about\.journey\.stats\.\d+\.caption$/.test(path) ? "Caption" : path === "about.journey.heading" ? "Journey section heading" : path === "about.services.heading" ? "Support section heading" : /^about\.services\.items\.\d+\.title$/.test(path) ? "Service heading" : /^about\.services\.items\.\d+\.description$/.test(path) ? "Service description" : /^statistics\.items\.\d+\.value$/.test(path) ? "Statistics Value" : /^statistics\.items\.\d+\.label$/.test(path) ? "Statistics Label" : path === "about.design.heroHeading" ? "Banner heading" : path === "about.design.heroDescription" ? "Banner subtitle" : path === "about.text" ? "Description" : path === "about.design.homeButtonUrl" ? "Dealer Google Search / Business link" : name === "newStyle" ? "Show new product style" : name === "productModel" ? "Product model / series" : /url$/i.test(name)
     ? title(name.replace(/url$/i, "link"))
     : title(name);
   const id = "field-" + path;
@@ -410,7 +411,7 @@ export function Fields({
         />
       ) : (
         <>
-          {/text|description|address|message|body/i.test(name) ||
+          {/text|description|address|message|body/i.test(name) || path === "testimonials.subtitle" ||
           /^products\.categories\.\d+\.heading$/.test(path) ? (
             <ContentTextarea id={id} value={value} onChange={onChange} />
           ) : (

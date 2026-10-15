@@ -1,3 +1,4 @@
+import { BucketOptions } from "../../components/BucketOptions/BucketOptions";
 import { Hero } from "../../components/Hero/Hero";
 import { Statistics } from "../../components/Statistics/Statistics";
 import { DealerAbout } from "../../components/DealerAbout/DealerAbout";
@@ -37,9 +38,9 @@ export function HomePage() {
     <div className="home-page">
       
       {p.sections
-        .filter((s: any) => s.visible)
+        .filter((s: any) => s.visible && s.key !== "testimonials")
         .map((s: any) => (
-          <div key={s.key}>{components[s.key]}</div>
+          <div key={s.key}>{components[s.key]}{s.key === "equipment" && <><BucketOptions />{p.sections.some((section: any) => section.key === "testimonials" && section.visible) && <Testimonials />}</>}</div>
         ))}
     </div>
   );

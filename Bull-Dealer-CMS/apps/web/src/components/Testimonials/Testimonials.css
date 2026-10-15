@@ -12,8 +12,8 @@
   line-height: 1.2;
   color: #252525;
   text-align: center;
-  margin: 0 0 84px;
 }
+
 
 .testimonial-carousel {
   position: relative;
@@ -296,3 +296,30 @@
   filter: brightness(0.5);
 }
 
+
+.testimonials-intro {
+  max-width: 900px;
+  margin: 0 auto 56px;
+  padding: 0 24px;
+  text-align: center;
+}
+.testimonials .testimonials-intro h2 {
+  margin: 0 0 18px;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.25;
+}
+.testimonials-subtitle {
+  margin: 0;
+  color: #626262;
+  font-size: clamp(15px, 1.25vw, 22px);
+  font-weight: 300;
+  line-height: 1.5;
+}
+@media (max-width: 599px) {
+  .testimonials-intro { margin-bottom: 36px; padding: 0 20px; }
+
+}
+
+@media (max-width: 500px) {
+  .testimonials .testimonials-intro h2 { font-size: 22.4px; }
+}

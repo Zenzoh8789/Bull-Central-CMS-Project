@@ -7,11 +7,13 @@ function normalizeEditorSection(key, value, related = {}) {
   if (!doc || typeof doc !== 'object' || Array.isArray(doc)) return doc;
   if (key === 'locations' && Array.isArray(doc.items)) doc.items = doc.items.map(item => item && typeof item === 'object' && !Array.isArray(item) ? { latitude: 0, longitude: 0, state: "", district: "", ...item } : item);
   if (key === 'about') {
+    if (doc.journey && typeof doc.journey === 'object') delete doc.journey.highlights;
     for (const name of ['journey', 'services', 'network', 'reviews', 'design']) {
       if (doc[name] === undefined) doc[name] = structuredClone(defaults.about[name]);
       else if (doc[name] && typeof doc[name] === 'object' && !Array.isArray(doc[name])) doc[name] = { ...structuredClone(defaults.about[name]), ...doc[name] };
     }
   }
+  if (key === 'about' && Array.isArray(doc.journey?.stats)) doc.journey.stats = doc.journey.stats.map(item => item && typeof item === 'object' ? { caption: '', ...item } : item);
   if (key === 'seo') for (const name of ['keywords', 'robots', 'author', 'themeColor', 'socialTitle', 'socialDescription', 'siteName', 'locale']) if (doc[name] === undefined) doc[name] = defaults.seo[name];
   if (key === 'statistics' && Array.isArray(doc.items)) doc.items = Array.from({length:5}, (_,i) => { const item = doc.items[i] ?? structuredClone(defaults.statistics.items[i]); return item && typeof item === 'object' && !Array.isArray(item) ? { ...item, label: item.label === "Customers Served" ? "Satisfied Customers" : item.label, image: defaults.statistics.items[i].image } : item; });
   if (key === 'products') {
@@ -19,6 +21,7 @@ function normalizeEditorSection(key, value, related = {}) {
     if (doc.categories === undefined) doc.categories = structuredClone(related.equipment?.categories || defaults.equipment.categories);
     if (doc.menuHeading === undefined) doc.menuHeading = related.navigation?.productsLabel || defaults.navigation.productsLabel;
   }
+  if (key === 'testimonials' && doc.subtitle === undefined) doc.subtitle = defaults.testimonials.subtitle;
   if (key === 'testimonials' && Array.isArray(doc.items)) doc.items = doc.items.map(item => item && typeof item === 'object' ? { title:'', description:'', ...item } : item);
   if (key === 'social' && Array.isArray(doc.items)) {
     const platforms = [

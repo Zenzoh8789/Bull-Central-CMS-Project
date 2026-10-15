@@ -17,7 +17,7 @@ export function Content() {
     (s) => s.key === params.get("section") && s.key !== "branding",
   )?.key;
   if (!section) return <Navigate to="/content?section=seo" replace />;
-  const commonBanner = section === "contact" || section === "products" || section === "aboutBullIndia";
+  const commonBanner = section === "contact" || section === "products";
   const canEdit = section === "deliveryMedia" ? Boolean(ctx.dealerId) : commonBanner || !ctx.locationMode || Boolean(ctx.dealerId);
   return (
     <div className="content-workspace">

@@ -1,0 +1,192 @@
+.bucket-options {
+  padding: clamp(32px, 4vw, 64px) 0;
+  color: #111;
+  background-color: #fff;
+  background-image: linear-gradient(#ffffffbf, #ffffffbf), url("/Asset/Images/default/bucket-construction-bg.png");
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  scroll-margin-top: var(--header-height);
+}
+.bucket-options-inner { width: min(1800px, 96%); margin-inline: auto; }
+.bucket-options-carousel { position: relative; padding-inline: 38px; }
+.bucket-options-grid { position: relative; height: clamp(350px, 36vw, 620px); list-style: none; margin: 0; padding: 0; touch-action: pan-y; }
+.bucket-option { position: absolute; bottom: 20px; width: 17%; text-align: center; transition: left 600ms ease, width 600ms ease; }
+.bucket-option[hidden] { display: none; }
+.bucket-product-stage { position: relative; height: clamp(155px, 15vw, 255px); margin-bottom: 18px; transition: height 600ms ease; }
+.bucket-product-stage img { position: relative; z-index: 2; width: 100%; height: calc(100% - 18px); object-fit: contain; object-position: center bottom; mix-blend-mode: multiply; }
+.bucket-product-base { position: absolute; z-index: 1; bottom: 0; left: 3%; width: 94%; height: clamp(20px, 2vw, 34px); border-radius: 50% / 30%; background: linear-gradient(90deg, #cacaca, #f5f5f5 45%, #d6d6d6); box-shadow: 0 8px 10px #0002; }
+.bucket-product-base::before { content: ""; position: absolute; inset: -6px 0 9px; border-radius: 50%; background: radial-gradient(ellipse, #dadada 0%, #fff 70%); box-shadow: inset 0 1px 2px #fff; }
+.bucket-option h3 { margin: 0; min-height: 52px; font-size: clamp(12px, 1.1vw, 20px); line-height: 1.3; font-weight: 700; white-space: pre-line; }
+.bucket-option.slot--2 { left: 0; }
+.bucket-option.slot--1 { left: 18%; width: 18%; }
+.bucket-option.slot-0 { left: 36%; width: 28%; }
+.bucket-option.slot-1 { left: 64%; width: 18%; }
+.bucket-option.slot-2 { left: 83%; }
+.slot--1 .bucket-product-stage, .slot-1 .bucket-product-stage { height: clamp(195px, 19vw, 320px); }
+.slot-0 .bucket-product-stage { height: clamp(280px, 29vw, 490px); }
+.slot-0 h3 { font-size: clamp(20px, 1.9vw, 32px); }
+.bucket-options-arrow { position: absolute; top: 55%; transform: translateY(-50%); z-index: 3; display: flex; align-items: center; justify-content: center; width: 34px; height: 54px; border: 0; padding: 0; background: transparent; color: #999; cursor: pointer; }
+.bucket-options-arrow.previous { left: 0; }
+.bucket-options-arrow.next { right: 0; }
+.bucket-options-arrow:hover { color: #ed0000; }
+@media (max-width: 1024px) {
+  .bucket-options-arrow { display: none; }
+  .bucket-options-carousel { padding-inline: 0; }
+  .bucket-options-grid { height: 390px; }
+  .bucket-option.slot--2, .bucket-option.slot-2 { display: none; }
+  .bucket-option.slot--1 { left: 0; width: 26%; }
+  .bucket-option.slot-0 { left: 28%; width: 44%; }
+  .bucket-option.slot-1 { left: 74%; width: 26%; }
+  .slot-0 .bucket-product-stage { height: 290px; }
+  .slot--1 .bucket-product-stage, .slot-1 .bucket-product-stage { height: 190px; }
+}
+@media (max-width: 600px) {
+  .bucket-options-grid { height: 290px; }
+  .slot-0 .bucket-product-stage { height: 200px; }
+  .slot--1 .bucket-product-stage, .slot-1 .bucket-product-stage { height: 115px; }
+  .bucket-option h3 { font-size: 10px; min-height: 44px; }
+  .slot-0 h3 { font-size: 16px; }
+  .bucket-product-base { height: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .bucket-option, .bucket-product-stage { transition: none; } }
+
+.bucket-options-heading { text-align: center; margin: 0 auto 24px; max-width: 850px; padding-inline: 16px; }
+.bucket-options-heading h2 { margin: 0 0 30px; font-size: clamp(28px, 3vw, 48px); font-weight: 800; line-height: 1.2; }
+.bucket-options-heading p { margin: 0; color: #626262; font-size: clamp(16px, 1.5vw, 26px); font-weight: 300; line-height: 1.6; }
+.bucket-options-inner { text-align: center; }
+.bucket-options-link { display: inline-flex; align-items: center; justify-content: center; margin-top: 20px; padding: 16px 38px; background: #fbb120; color: #111; font-size: 16px; font-weight: 300; text-decoration: none; transition: background-color 200ms ease, color 200ms ease; }
+.bucket-options-link:hover { background: #ed0000; color: #fff; }
+@media (prefers-reduced-motion: reduce) { .bucket-options-link { transition: none; } }
+/* Compact showroom with a shared base line and animated entry/exit. */
+.bucket-options { padding-block: clamp(24px, 2.5vw, 40px); }
+.bucket-options-heading { margin-bottom: 12px; }
+.bucket-options-heading h2 { margin-bottom: 18px; }
+.bucket-options-heading p { font-size: clamp(15px, 1.25vw, 22px); line-height: 1.5; }
+.bucket-options-grid { height: clamp(330px, 28vw, 450px); overflow: hidden; isolation: isolate; }
+.bucket-option { bottom: 0; transition: left 900ms cubic-bezier(0.22, 1, 0.36, 1), width 900ms cubic-bezier(0.22, 1, 0.36, 1), opacity 900ms ease; opacity: 1; }
+.bucket-product-stage { height: clamp(150px, 13vw, 205px); margin-bottom: 14px; transition: height 900ms cubic-bezier(0.22, 1, 0.36, 1); }
+.slot--1 .bucket-product-stage, .slot-1 .bucket-product-stage { height: clamp(175px, 16vw, 245px); }
+.slot-0 .bucket-product-stage { height: clamp(235px, 23vw, 350px); }
+.bucket-option h3 { height: 76px; min-height: 0; display: flex; align-items: flex-start; justify-content: center; padding: 0 4px; font-size: clamp(12px, 1vw, 18px); line-height: 1.3; }
+.slot-0 h3 { font-size: clamp(19px, 1.6vw, 28px); }
+.bucket-option.slot--3 { left: -25%; width: 17%; opacity: 0; pointer-events: none; }
+.bucket-option.slot-3 { left: 108%; width: 17%; opacity: 0; pointer-events: none; }
+.bucket-options-arrow { top: calc(50% - 24px); }
+.bucket-options-link { margin-top: 8px; }
+@media (max-width: 1024px) {
+  .bucket-options-grid { height: 325px; }
+  .bucket-option.slot--2, .bucket-option.slot-2 { display: block; opacity: 0; pointer-events: none; }
+  .bucket-option.slot--2 { left: -28%; width: 26%; }
+  .bucket-option.slot-2 { left: 102%; width: 26%; }
+  .slot-0 .bucket-product-stage { height: 245px; }
+  .slot--1 .bucket-product-stage, .slot-1 .bucket-product-stage { height: 160px; }
+  .bucket-option h3 { height: 64px; }
+}
+@media (max-width: 600px) {
+  .bucket-options-grid { height: 255px; }
+  .slot-0 .bucket-product-stage { height: 185px; }
+  .slot--1 .bucket-product-stage, .slot-1 .bucket-product-stage { height: 110px; }
+  .bucket-option h3 { height: 54px; font-size: 10px; }
+  .slot-0 h3 { font-size: 15px; }
+  .bucket-options-heading h2 { margin-bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .bucket-option, .bucket-product-stage { transition: none; } }
+/* Smaller centered products; arrows follow the product stage midpoint. */
+.bucket-options-carousel { --bucket-hero-height: clamp(210px, 20vw, 300px); }
+.bucket-options-grid { height: calc(var(--bucket-hero-height) + 94px); }
+.bucket-product-stage { height: clamp(130px, 11vw, 170px); }
+.slot--1 .bucket-product-stage, .slot-1 .bucket-product-stage { height: clamp(155px, 14vw, 210px); }
+.slot-0 .bucket-product-stage { height: var(--bucket-hero-height); }
+.bucket-product-stage img { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); width: 84%; height: calc(100% - 22px); margin: 0; object-position: center bottom; }
+.bucket-option.slot--1 { left: 19%; width: 18%; }
+.bucket-option.slot-0 { left: 38%; width: 24%; }
+.bucket-option.slot-1 { left: 63%; width: 18%; }
+.bucket-options-arrow { top: calc(var(--bucket-hero-height) / 2 - 7px); }
+@media (max-width: 1024px) {
+  .bucket-options-carousel { --bucket-hero-height: 220px; }
+  .bucket-option.slot--1 { left: 0; width: 26%; }
+  .bucket-option.slot-0 { left: 28%; width: 44%; }
+  .bucket-option.slot-1 { left: 74%; width: 26%; }
+  .bucket-options-grid { height: calc(var(--bucket-hero-height) + 82px); }
+  .slot--1 .bucket-product-stage, .slot-1 .bucket-product-stage { height: 145px; }
+}
+@media (max-width: 600px) {
+  .bucket-options-carousel { --bucket-hero-height: 165px; }
+  .bucket-options-grid { height: calc(var(--bucket-hero-height) + 72px); }
+  .slot--1 .bucket-product-stage, .slot-1 .bucket-product-stage { height: 100px; }
+  .bucket-product-stage img { bottom: 16px; height: calc(100% - 16px); }
+}
+/* Narrower centered display bases. */
+.bucket-product-base { left: 12%; width: 76%; }
+
+/* Tighten the showroom row and center controls on the visible products. */
+.bucket-options { padding-block: 24px; }
+.bucket-options-inner { width: min(1500px, 92%); }
+.bucket-options-heading { margin-bottom: 8px; }
+.bucket-options-heading h2 { margin-bottom: 12px; }
+.bucket-options-carousel { --bucket-hero-height: clamp(210px, 19vw, 285px); }
+.bucket-options-grid { height: calc(var(--bucket-hero-height) + 74px); }
+.bucket-option h3 { height: 60px; }
+.bucket-product-stage { margin-bottom: 10px; }
+.bucket-options-arrow { top: calc(var(--bucket-hero-height) / 2 - 7px); }
+.bucket-options-link { margin-top: 0; padding: 12px 30px; }
+@media (max-width: 1024px) {
+  .bucket-options-inner { width: 94%; }
+  .bucket-options-carousel { --bucket-hero-height: 210px; }
+  .bucket-options-grid { height: calc(var(--bucket-hero-height) + 70px); }
+  .bucket-option h3 { height: 56px; }
+}
+@media (max-width: 600px) {
+  .bucket-options { padding-block: 20px; }
+  .bucket-options-carousel { --bucket-hero-height: 160px; }
+  .bucket-options-grid { height: calc(var(--bucket-hero-height) + 62px); }
+  .bucket-option h3 { height: 48px; }
+}
+/* Space between product labels and the action button. */
+.bucket-options-link { margin-top: 24px; }
+
+/* Slightly smaller side images, anchored to the display bases. */
+.bucket-product-stage img {
+  transform-origin: center bottom;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Center: full size; inner pair: medium; outer pair: small. */
+.bucket-option.slot-0 .bucket-product-stage img {
+  transform: translateX(-50%) scale(1);
+}
+.bucket-option:is(.slot--1, .slot-1) .bucket-product-stage img {
+  transform: translateX(-50%) scale(.85);
+}
+.bucket-option:is(.slot--2, .slot-2, .slot--3, .slot-3) .bucket-product-stage img {
+  transform: translateX(-50%) scale(.7);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bucket-product-stage img { transition: none; }
+}
+
+/* Smaller product labels across the carousel. */
+.bucket-option h3 { font-size: clamp(11px, .9vw, 16px); }
+.slot-0 h3 { font-size: clamp(14px, 1.1vw, 19px); }
+@media (max-width: 600px) {
+  .bucket-option h3 { font-size: 9px; }
+  .slot-0 h3 { font-size: 11px; }
+}
+
+/* Smaller display bases for the outermost visible products. */
+.bucket-option:is(.slot--2, .slot-2) .bucket-product-base {
+  left: 20%;
+  width: 60%;
+  height: clamp(16px, 1.6vw, 27px);
+}
+@media (max-width: 600px) {
+  .bucket-option:is(.slot--2, .slot-2) .bucket-product-base { height: 14px; }
+}
+
+/* Keep product names on one line within their carousel slots. */
+.bucket-option h3 {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

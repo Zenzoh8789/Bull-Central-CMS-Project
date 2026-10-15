@@ -30,12 +30,12 @@ test("About review validation accepts actual entries and rejects invalid ratings
   assert.throws(() => validateSection("about", { ...doc, reviews: { ...doc.reviews, reviewUrl: "javascript:alert(1)" } }));
 });
 
-test("BULL India common content ignores dealer overrides and rejects dealer drafts", async () => {
+test("BULL India uses defaults and rejects CMS drafts", async () => {
   const common = { ...defaults.aboutBullIndia, heading: "Published common content" };
   const result = resolveContent([{ section_key: "aboutBullIndia", layer: "COMMON", document: common }, { section_key: "aboutBullIndia", layer: "OVERRIDE", document: { ...common, heading: "Wrong override" } }]);
-  assert.equal(result.content.aboutBullIndia.heading, common.heading);
+  assert.equal(result.content.aboutBullIndia.heading, defaults.aboutBullIndia.heading);
   const service: any = Object.create(CmsService.prototype);
-  await assert.rejects(service.saveDraft({ id: 1, role: "SUPER_ADMIN" }, { layer: "DEALER", ownerId: 1, section: "aboutBullIndia", document: common, expectedRevision: 0 }), /Common selection/);
+  await assert.rejects(service.saveDraft({ id: 1, role: "SUPER_ADMIN" }, { layer: "DEALER", ownerId: 1, section: "aboutBullIndia", document: common, expectedRevision: 0 }), /fixed default content/);
 });
 
 test("dealer network includes active same-state dealers across districts, current first and public fields only", () => {

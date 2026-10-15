@@ -72,15 +72,13 @@ export function VideoDialog({
             allowFullScreen
           />
 
-          {/* SAME DESCRIPTION */}
-          {description && (
-            <div className="video-description-overlay">
-              <div className="video-description-content">
-                <p>{description}</p>
-              </div>
-            </div>
-          )}
         </div>
+        {description?.trim() && (
+          <details className="video-dialog-description">
+            <summary>Read description</summary>
+            <div className="video-dialog-description-text"><p>{description}</p></div>
+          </details>
+        )}
       </div>
     </div>
   );
