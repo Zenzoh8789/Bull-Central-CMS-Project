@@ -1,6 +1,6 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import type { Dealer, Product, Enquiry } from "../types/site";
-export type DealerLocation = { id: number | string; dealerId: number; branchName: string; name: string; state: string; district: string; address: string; phone: string; email: string; latitude?: number; longitude?: number; directionsUrl: string };
+export type DealerLocation = { id: number | string; dealerId: number; branchName: string; name: string; state: string; district: string; address: string; phone: string; phone2?: string; email: string; latitude?: number; longitude?: number; directionsUrl: string };
 export const api = createApi({
   reducerPath: "dealerApi",
   baseQuery: fetchBaseQuery({ baseUrl: "/api" }),

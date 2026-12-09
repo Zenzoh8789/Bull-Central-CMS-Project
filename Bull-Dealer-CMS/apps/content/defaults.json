@@ -356,7 +356,8 @@
     "address": "Contact the dealership for its address.",
     "phone": "",
     "email": "",
-    "directionsUrl": "https://www.google.com/maps"
+    "directionsUrl": "https://www.google.com/maps",
+    "phone2": ""
   },
   "locations": {
     "enabled": true,
@@ -372,7 +373,8 @@
         "latitude": 0,
         "longitude": 0,
         "state": "",
-        "district": ""
+        "district": "",
+        "phone2": ""
       },
       {
         "enabled": true,
@@ -385,7 +387,8 @@
         "latitude": 0,
         "longitude": 0,
         "state": "",
-        "district": ""
+        "district": "",
+        "phone2": ""
       },
       {
         "enabled": true,
@@ -398,7 +401,8 @@
         "latitude": 0,
         "longitude": 0,
         "state": "",
-        "district": ""
+        "district": "",
+        "phone2": ""
       }
     ]
   },
@@ -613,7 +617,7 @@
     "enabled": true,
     "heading": "Discover BULL construction equipment.",
     "text": "Explore BULL construction equipment and connect with its dealer network across India.",
-    "image": "/Asset/Images/default/bull-sd76-all-new.webp",
+    "image": "/Asset/Images/default/bull-sd76-all-new.png",
     "alt": "BULL construction equipment",
     "buttonLabel": "Explore BULL",
     "buttonUrl": "https://www.bullindia.com/"

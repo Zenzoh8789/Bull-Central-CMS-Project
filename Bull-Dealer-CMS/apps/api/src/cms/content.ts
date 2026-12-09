@@ -37,7 +37,7 @@ const aboutValidationTemplate = {
   ...defaults.about,
   journey: { ...defaults.about.journey, stats: [{ value: "", label: "", caption: "" }] },
   services: { ...defaults.about.services, items: [{ title: "", description: "" }] },
-  reviews: { ...defaults.about.reviews, items: [{ name: "", date: "", rating: 0, text: "" }] },
+  reviews: { ...defaults.about.reviews, items: [{ name: "", date: "", rating: 0, text: "", reviewUrl: "" }] },
 };
 
 export function registry() {
@@ -186,11 +186,10 @@ export function validateSection(key: string, value: unknown) {
         }
 
         if (
-          !["www.google.com", "maps.google.com"].includes(u.hostname) ||
-          !u.pathname.startsWith("/maps")
+          !((["www.google.com", "maps.google.com", "google.com"].includes(u.hostname) && u.pathname.startsWith("/maps")) || u.hostname === "maps.app.goo.gl" || (u.hostname === "goo.gl" && u.pathname.startsWith("/maps")))
         ) {
           throw new BadRequestException(
-            "Maps must use a Google Maps embed URL",
+            "Use a Google Maps link or embed URL",
           );
         }
       }
@@ -215,8 +214,8 @@ export function validateSection(key: string, value: unknown) {
   if (key === "locations" && doc.items.some((item: any) => item.latitude > 90 || item.longitude > 180 || Boolean(item.latitude) !== Boolean(item.longitude)))
     throw new BadRequestException("Enter both valid latitude and longitude, or leave both at 0 for district pins");
   if (key === "about") {
-    if (doc.reviews.rating > 5 || doc.reviews.items.some((item: any) => !Number.isInteger(item.rating) || item.rating < 1 || item.rating > 5 || !item.name.trim() || !item.text.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(item.date) || !Number.isFinite(Date.parse(item.date))))
-      throw new BadRequestException("Reviews need a customer name, text, valid date and rating from 1 to 5; overall rating must be 0 to 5");
+    if (doc.reviews.rating > 5 || doc.reviews.items.some((item: any) => (!Number.isFinite(item.rating) || !Number.isInteger(item.rating * 2)) || item.rating < 1 || item.rating > 5 || !item.name.trim() || !item.text.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(item.date) || !Number.isFinite(Date.parse(item.date))))
+      throw new BadRequestException("Reviews need a customer name, text, valid date and rating from 1 to 5 in half-star increments; overall rating must be 0 to 5");
     if (doc.journey.stats.some((item: any) => !item.value.trim() || !item.label.trim()) || doc.services.items.some((item: any) => !item.title.trim()))
       throw new BadRequestException("Complete each journey value/label and service/highlight title");
   }

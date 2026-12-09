@@ -24,7 +24,10 @@ test("About review validation accepts actual entries and rejects invalid ratings
   doc.reviews.rating = 4.3;
   doc.reviews.items = [{ name: "Customer", date: "2026-10-09", rating: 4, text: "Helpful support" }];
   assert.equal((validateSection("about", doc) as any).reviews.rating, 4.3);
-  for (const rating of [0, 6, 4.5]) assert.throws(() => validateSection("about", { ...doc, reviews: { ...doc.reviews, items: [{ ...doc.reviews.items[0], rating }] } }));
+  assert.equal((validateSection("about", { ...doc, reviews: { ...doc.reviews, items: [{ ...doc.reviews.items[0], reviewUrl: "https://www.google.com/maps/reviews/example" }] } }) as any).reviews.items[0].reviewUrl, "https://www.google.com/maps/reviews/example");
+  assert.throws(() => validateSection("about", { ...doc, reviews: { ...doc.reviews, items: [{ ...doc.reviews.items[0], reviewUrl: "javascript:alert(1)" }] } }));
+  for (const rating of [1, 1.5, 3.5, 4.5, 5]) assert.equal((validateSection("about", { ...doc, reviews: { ...doc.reviews, items: [{ ...doc.reviews.items[0], rating }] } }) as any).reviews.items[0].rating, rating);
+  for (const rating of [0, 6, 3.25, 4.7]) assert.throws(() => validateSection("about", { ...doc, reviews: { ...doc.reviews, items: [{ ...doc.reviews.items[0], rating }] } }));
   assert.throws(() => validateSection("about", { ...doc, reviews: { ...doc.reviews, rating: 6 } }));
   assert.throws(() => validateSection("about", { ...doc, reviews: { ...doc.reviews, items: [{ ...doc.reviews.items[0], surprise: true }] } }));
   assert.throws(() => validateSection("about", { ...doc, reviews: { ...doc.reviews, reviewUrl: "javascript:alert(1)" } }));
@@ -119,4 +122,43 @@ test("About editorial settings upgrade legacy data and save configurable labels 
   assert.equal(saved.design.heroHeading, "Built for your next job");
   assert.equal(saved.design.storyImage, "/uploads/story.webp");
   assert.throws(() => validateSection("about", { ...saved, design: { ...saved.design, homeButtonUrl: "javascript:alert(1)" } }));
+});
+
+
+test("office contacts accept optional second phones and pasted Google Maps links", () => {
+  const office = { ...defaults.locations.items[0], phone: "1234567890", phone2: "9876543210" };
+  for (const mapUrl of ["https://maps.app.goo.gl/Example", "https://www.google.com/maps/place/Office", "https://goo.gl/maps/Example"]) {
+    const locations: any = validateSection("locations", { enabled: true, items: [{ ...office, mapUrl }] });
+    const network = dealerNetwork({ id: 1, state: "Tamil Nadu" }, [{ id: 1, active: true, name: "Dealer", state: "Tamil Nadu" }], [{ dealer_id: 1, layer: "OVERRIDE", section_key: "locations", document: locations }]);
+    assert.equal(network[0].phone2, office.phone2);
+    assert.equal(network[0].directionsUrl, mapUrl);
+  }
+  const { phone2, latitude, longitude, ...legacy } = office;
+  const saved: any = validateSection("locations", { enabled: true, items: [legacy] });
+  assert.equal(saved.items[0].phone2, "");
+  assert.equal(saved.items[0].latitude, 0);
+  assert.throws(() => validateSection("locations", { enabled: true, items: [{ ...office, mapUrl: "https://maps.app.goo.gl.evil.com/Example" }] }));
+});
+
+
+test("saved office fields never inherit dealer or sibling contact details when blank", () => {
+  const dealer = { id: 1, name: "Dealer name", state: "Bihar", district: "Patna", address: "Dealer address", active: 1 };
+  const contact = { ...defaults.dealerContact, phone: "1111111111", phone2: "2222222222", email: "dealer@example.com", address: "Contact address" };
+  const office = { ...defaults.locations.items[0], name: "Saved office", state: "", district: "", address: "", phone: "", phone2: "", email: "" };
+  const rows = [{ dealer_id: 1, layer: "OVERRIDE", section_key: "dealerContact", document: contact }, { dealer_id: 1, layer: "OVERRIDE", section_key: "locations", document: { enabled: true, items: [office, { ...office, title: "Branch", phone: "3333333333", phone2: "4444444444", email: "branch@example.com" }] } }];
+  const result = dealerNetwork(dealer, [dealer], rows);
+  for (const field of ["state", "district", "address", "phone", "phone2", "email"] as const) assert.equal(result[0][field], "", field);
+  assert.equal(result[0].name, "Saved office");
+  assert.equal(result[1].phone, "3333333333");
+  assert.equal(result[1].phone2, "4444444444");
+  assert.equal(result[1].email, "branch@example.com");
+});
+
+
+test("directions use only the saved office map link, including embed links", () => {
+  const dealer = { id: 1, name: "Dealer", state: "Bihar", active: 1 };
+  for (const mapUrl of ["", "https://maps.app.goo.gl/Example", "https://www.google.com/maps/embed?pb=example"]) {
+    const rows = [{ dealer_id: 1, layer: "OVERRIDE", section_key: "locations", document: { enabled: true, items: [{ ...defaults.locations.items[0], address: "Saved address", mapUrl }] } }];
+    assert.equal(dealerNetwork(dealer, [dealer], rows)[0].directionsUrl, mapUrl);
+  }
 });

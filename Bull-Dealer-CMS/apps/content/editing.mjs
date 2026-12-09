@@ -5,14 +5,17 @@ function normalizeEditorSection(key, value, related = {}) {
   if(key==='banners')return normalizeBanners(value);
   const doc = structuredClone(value);
   if (!doc || typeof doc !== 'object' || Array.isArray(doc)) return doc;
-  if (key === 'locations' && Array.isArray(doc.items)) doc.items = doc.items.map(item => item && typeof item === 'object' && !Array.isArray(item) ? { latitude: 0, longitude: 0, state: "", district: "", ...item } : item);
+  if (key === 'locations' && Array.isArray(doc.items)) doc.items = doc.items.map(item => item && typeof item === 'object' && !Array.isArray(item) ? { latitude: 0, longitude: 0, state: "", district: "", phone2: "", ...item } : item);
+  if (key === 'dealerContact' && doc.phone2 === undefined) doc.phone2 = '';
   if (key === 'about') {
+    if (doc.reviews && typeof doc.reviews === 'object') delete doc.reviews.googlePlaceId;
     if (doc.journey && typeof doc.journey === 'object') delete doc.journey.highlights;
     for (const name of ['journey', 'services', 'network', 'reviews', 'design']) {
       if (doc[name] === undefined) doc[name] = structuredClone(defaults.about[name]);
       else if (doc[name] && typeof doc[name] === 'object' && !Array.isArray(doc[name])) doc[name] = { ...structuredClone(defaults.about[name]), ...doc[name] };
     }
   }
+  if (key === 'about' && Array.isArray(doc.reviews?.items)) doc.reviews.items = doc.reviews.items.map(item => item && typeof item === 'object' && !Array.isArray(item) ? { reviewUrl: '', ...item } : item);
   if (key === 'about' && Array.isArray(doc.journey?.stats)) doc.journey.stats = doc.journey.stats.map(item => item && typeof item === 'object' ? { caption: '', ...item } : item);
   if (key === 'seo') for (const name of ['keywords', 'robots', 'author', 'themeColor', 'socialTitle', 'socialDescription', 'siteName', 'locale']) if (doc[name] === undefined) doc[name] = defaults.seo[name];
   if (key === 'statistics' && Array.isArray(doc.items)) doc.items = Array.from({length:5}, (_,i) => { const item = doc.items[i] ?? structuredClone(defaults.statistics.items[i]); return item && typeof item === 'object' && !Array.isArray(item) ? { ...item, label: item.label === "Customers Served" ? "Satisfied Customers" : item.label, image: defaults.statistics.items[i].image } : item; });

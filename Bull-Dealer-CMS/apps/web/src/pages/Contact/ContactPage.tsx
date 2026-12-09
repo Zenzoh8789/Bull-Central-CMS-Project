@@ -111,17 +111,18 @@ const GoogleMapEmbed = memo(function GoogleMapEmbed({
 ========================================================= */
 
 export function ContactPage() {
-  const { contact: c, dealerContact: d, locations: l, social: s, branding: b } = useContent();
+  const { contact: c, dealerContact: d, social: s, branding: b } = useContent();
   const { data } = useSiteQuery();
   const dealer = data?.dealer;
-  const savedLocation = data?.sources?.locations;
-  const first = l?.items?.[0] || {};
-  const location = savedLocation ? first : {
-    ...first, name: d.name || dealer?.name, address: d.address || dealer?.address,
-    phone: d.phone, email: d.email,
+  const location = {
+    ...d,
+    phone: String(d.phone || "").trim(),
+    phone2: String(d.phone2 || "").trim(),
+    email: String(d.email || "").trim(),
   };
-  const address = location.address || d.address || dealer?.address || "";
-  const mapUrl = location.mapUrl || (address ? `https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed` : "");
+  const address = d.address || "";
+  const mapSource = d.directionsUrl || "";
+  const mapUrl = mapSource.includes("/maps/embed") || mapSource.includes("output=embed") ? mapSource : (address ? `https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed` : "");
   const platforms = [
     { name: "Instagram", pattern: /instagram|instagr\.am/i, Icon: FaInstagram },
     { name: "Facebook", pattern: /facebook|fb\.com|fb\.me/i, Icon: FaFacebookF },
@@ -140,7 +141,7 @@ export function ContactPage() {
       </div>}
       {(c.enabled || d.enabled) && <section className="contact-main-section">
         <div className="content-width contact-page-content">
-          {c.enabled && <div className="enquiry-column">
+          {c.enabled && <div className="enquiry-column" id="send-enquiry">
             <div className="section-heading">
               {c.heading && <h1>{c.heading}</h1>}
               {c.intro && <p className="section-intro">{c.intro}</p>}
@@ -162,18 +163,20 @@ export function ContactPage() {
           </aside>}
         </div>
       </section>}
-      {l?.enabled && location.enabled !== false && <section className="locations-section">
+      {d.enabled && <section className="locations-section">
         <div className="locations"><article className="location-row location-row-dark">
-          <GoogleMapEmbed mapUrl={mapUrl} title={location.name || d.name || dealer?.name || "Dealer location"} />
+          <GoogleMapEmbed mapUrl={mapUrl} title={location.name || "Dealer location"} />
           <div className="location-details">
             <div className="location-highlight">
               <span className="location-label">Dealer location</span>
-              {(location.name || d.name || dealer?.name) && <h2>{location.name || d.name || dealer?.name}</h2>}
+              {location.name && <h2>{location.name}</h2>}
               {address && <p className="location-address">{address}</p>}
+
             </div>
-            {(location.phone || d.phone || location.email || d.email) && <div className="location-contact">
-              {(location.phone || d.phone) && <p><strong>Phone :</strong>{" "}<a href={`tel:${location.phone || d.phone}`}>{location.phone || d.phone}</a></p>}
-              {(location.email || d.email) && <p><strong>E-mail :</strong>{" "}<a href={`mailto:${location.email || d.email}`}>{location.email || d.email}</a></p>}
+            {(location.phone || location.phone2 || location.email) && <div className="location-contact">
+              {(location.phone) && <p><strong>Phone :</strong>{" "}<a href={`tel:${location.phone}`}>{location.phone}</a></p>}
+              {(location.phone2) && <p><strong>Additional phone :</strong>{" "}<a href={`tel:${location.phone2}`}>{location.phone2}</a></p>}
+              {(location.email) && <p><strong>E-mail :</strong>{" "}<a href={`mailto:${location.email}`}>{location.email}</a></p>}
             </div>}
           </div>
         </article></div>

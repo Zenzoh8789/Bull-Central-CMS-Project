@@ -4,6 +4,7 @@ import { Fields } from "./Fields";
 import "../styles/section-fields.css";
 
 type Props = {
+  dealer?: any;
   section: string;
   variant?: string;
   value: any;
@@ -14,6 +15,7 @@ type Props = {
 };
 export function SectionFields({
   section,
+  dealer,
   variant,
   value,
   template,
@@ -27,8 +29,8 @@ export function SectionFields({
     return <section className="editor-card">
       {key === "journey" && <p className="notice">Each item creates one card: Heading appears at the top, Value is the large number, and Caption appears below. Add three items for the three-card layout.</p>}
       {key === "services" && <p className="notice">Each item creates one support row. Enter its service heading and description. Rows appear in the same order as this list.</p>}
-      {key === "network" && <p className="notice">Reach Us automatically shows active dealers in this dealer's state. Manage state, district and address in Dealers; publish phone/email under Contact US → Dealer location.</p>}
-      {key === "reviews" && <p className="notice">Enter actual published customer reviews and the dealer's Google review links. No sample ratings are shown on the website. Submit a Review opens Review link; View All opens View all link.</p>}
+      {key === "network" && <p className="notice">Reach Us automatically shows active dealers in this dealer's state. Manage the main office and sub branches below.</p>}
+      {key === "reviews" && <p className="notice">Manage the overall rating and review cards here. Add customer name, rating, date and review text. The website shows these saved reviews.</p>}
       {!key ? <div className="home-introduction-layout">
         <div className="home-introduction-content">
           <Fields {...shared} path="about" value={value} template={{ heading: "", text: "" }} onChange={onChange} />
@@ -70,8 +72,8 @@ export function SectionFields({
       </div>
     );
   }
-  if (section === "contact" || ["social", "location"].includes(variant || ""))
-    return <ContactSettings section={section} value={value} template={template} media={media} onChange={onChange} onUploadingChange={onUploadingChange} />;
+  if (section === "contact" || section === "locations" || ["social", "location"].includes(variant || ""))
+    return <ContactSettings dealer={dealer} section={section} value={value} template={template} media={media} onChange={onChange} onUploadingChange={onUploadingChange} />;
   return (
     <div className={`purpose-editor purpose-${section}`}>
       <Fields

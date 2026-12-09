@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { SectionEditor } from "./SectionEditor";
 import type { ContentLayer, EditorState } from "./contentSections";
 export function SectionWorkspace({
@@ -34,7 +34,7 @@ export function SectionWorkspace({
         : section === "contact" && props.layer !== "COMMON"
           ? [
               { key: "social", label: "Follow us", section: "social" },
-              { key: "location", label: "Dealer location", section: "locations" },
+              { key: "contact", label: "Contact details", section: "dealerContact" },
             ]
           : [];
   const [selected, setSelected] = useState(options[0]?.key || "");
@@ -96,13 +96,28 @@ export function SectionWorkspace({
           )}
         </div>
       )}
-      <SectionEditor
+      {section === "about" && selected === "network" && props.layer !== "COMMON" ? <ReachUsEditor {...props} onStateChange={update} /> : <SectionEditor
         {...props}
         key={`${section}:${selected}`}
         section={active?.section || section}
         variant={selected}
         onStateChange={update}
-      />
+      />}
     </>
   );
+}
+
+
+function ReachUsEditor(props: { readOnly?: boolean; layer: ContentLayer; owner: number; onStateChange: (state: EditorState) => void }) {
+  const states = useRef<Record<string, EditorState>>({});
+  const report = useCallback((key: string, next: EditorState) => {
+    states.current[key] = next;
+    props.onStateChange({ dirty: Object.values(states.current).some(s => s.dirty), busy: Object.values(states.current).some(s => s.busy) });
+  }, [props.onStateChange]);
+  const networkState = useCallback((next: EditorState) => report("network", next), [report]);
+  const locationState = useCallback((next: EditorState) => report("locations", next), [report]);
+  return <>
+    <SectionEditor {...props} section="about" variant="network" onStateChange={networkState} />
+    <SectionEditor {...props} section="locations" variant="locations" onStateChange={locationState} />
+  </>;
 }

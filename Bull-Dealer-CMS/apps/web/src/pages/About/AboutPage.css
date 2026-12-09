@@ -27,7 +27,7 @@
 .about-page p {
   font-size: 15px;
   line-height: 1.75;
-  white-space: pre-line;
+  white-space: normal;
   color: #616570;
 }
 .about-eyebrow {
@@ -287,15 +287,6 @@
   border: 0;
   background: #f3f3f3;
 }
-.about-review-section {
-  background: #fffbf1;
-}
-.about-rating {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-}
 .about-stars {
   position: relative;
   display: inline-block;
@@ -311,33 +302,6 @@
   top: 0;
   overflow: hidden;
   color: #f18a00;
-}
-.about-reviews article {
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 30px;
-  padding: 20px 0;
-  border-bottom: 1px dashed #c9c9c9;
-}
-.about-reviews article h3 {
-  font-size: 15px;
-}
-.about-reviews article p {
-  margin-bottom: 8px;
-  font-size: 14px;
-}
-.about-reviews article .about-rating {
-  font-size: 13px;
-  margin: 0;
-}
-.about-review-actions {
-  display: flex;
-  gap: 24px;
-  align-items: center;
-  margin-top: 24px;
-}
-.about-review-actions > a:not(.about-button) {
-  color: #087db2;
 }
 .about-page a:focus-visible,
 .about-page button:focus-visible {
@@ -425,10 +389,6 @@
   }
   .about-map {
     height: 300px;
-  }
-  .about-reviews article {
-    grid-template-columns: 1fr;
-    gap: 12px;
   }
   .about-page h2 {
     font-size: 28px;
@@ -603,8 +563,11 @@
   gap: 48px;
 }
 .about-bull img {
-  object-fit: cover;
-  height: 330px;
+  display: block;
+  max-width: 100%;
+  height: auto;
+  max-height: 330px;
+  object-fit: contain;
 }
 .about-network-grid {
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
@@ -660,21 +623,6 @@
   background: #ffcc00;
   border-radius: 50%;
   margin-right: 8px;
-}
-.about-cta {
-  background: #202730;
-  color: white;
-  padding: 36px 0;
-}
-.about-cta > div {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-}
-.about-cta h2 {
-  margin: 0;
-  font-weight: 800;
 }
 .about-button {
   background: #ffcc00;
@@ -753,11 +701,7 @@
     grid-column: 1;
     grid-row: 2;
   }
-  .about-cta > div {
-    flex-direction: column;
-    align-items: flex-start;
   }
-}
 
 /* Fixed BULL hero photo with content over the shaded image. */
 .about-editorial-hero {
@@ -1347,3 +1291,27 @@
     display: none;
   }
 }
+
+/* Stack office cards in one grid cell so the tallest card reserves the space. */
+.about-network-grid {
+  overflow-anchor: none;
+}
+.about-network-grid .about-locations > .about-location {
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.about-network-grid .about-location.is-inactive {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.about-network-heading > div { flex: 1; min-width: 0; }
+.about-network-heading > div > p { max-width: 60%; }
+@media (max-width: 767px) { .about-network-heading > div > p { max-width: 100%; } }
+
+.about-service-section { background: #252525; color: #fff; }
+.about-service-section h2, .about-service-section h3 { color: #fff; }
+.about-service-section .about-services p { color: #d6d6d6; border-color: #ffffff30; }
+.about-service-section .about-services > div { border-color: #ffffff30; }
+.about-service-section .about-icon, .about-service-section .about-service-arrow { color: #ffbf00; }

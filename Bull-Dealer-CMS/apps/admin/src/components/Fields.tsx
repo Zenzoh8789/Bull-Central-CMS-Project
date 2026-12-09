@@ -310,6 +310,8 @@ export function Fields({
       <div className="field-grid">
         {Object.keys(template)
           .filter((key) => {
+            if (path === "about.design" && ["ctaEnabled", "ctaHeading", "ctaButtonLabel", "ctaButtonUrl"].includes(key)) return false;
+            if (path === "about.reviews" && key === "viewAllUrl") return false;
             if (path === "about.journey" && (key === "description" || key === "highlights")) return false;
             if (/^deliveryMedia\.items\.\d+$/.test(path)) return key !== "videoId" || value.type === "video";
             if (/^news\.items\.\d+$/.test(path)) return key !== "slug";
@@ -325,7 +327,7 @@ export function Fields({
               return ["enabled", "heading", "text", "image", "alt"].includes(key);
             if (path === "service") return ["heading", "image"].includes(key);
             if (path === "dealerContact")
-              return ["name", "address", "phone", "email"].includes(key);
+              return ["name", "address", "phone", "phone2", "email", "directionsUrl"].includes(key);
             if (path === "social")
               return ["enabled", "heading", "description", "items"].includes(
                 key,
@@ -362,7 +364,7 @@ export function Fields({
       </div>
     );
   const name = path.split(".").pop() || "Value";
-  const label = /^about\.journey\.stats\.\d+\.value$/.test(path) ? "Value" : /^about\.journey\.stats\.\d+\.label$/.test(path) ? "Heading" : /^about\.journey\.stats\.\d+\.caption$/.test(path) ? "Caption" : path === "about.journey.heading" ? "Journey section heading" : path === "about.services.heading" ? "Support section heading" : /^about\.services\.items\.\d+\.title$/.test(path) ? "Service heading" : /^about\.services\.items\.\d+\.description$/.test(path) ? "Service description" : /^statistics\.items\.\d+\.value$/.test(path) ? "Statistics Value" : /^statistics\.items\.\d+\.label$/.test(path) ? "Statistics Label" : path === "about.design.heroHeading" ? "Banner heading" : path === "about.design.heroDescription" ? "Banner subtitle" : path === "about.text" ? "Description" : path === "about.design.homeButtonUrl" ? "Dealer Google Search / Business link" : name === "newStyle" ? "Show new product style" : name === "productModel" ? "Product model / series" : /url$/i.test(name)
+  const label = /^about\.reviews\.items\.\d+\.reviewUrl$/.test(path) ? "Review link (optional)" : path === "about.reviews.reviewUrl" ? "Write a review link" : path === "dealerContact.directionsUrl" ? "Google Maps link" : name === "phone2" ? "Additional phone number (optional)" : name === "mapUrl" ? "Google Maps link" : /^about\.journey\.stats\.\d+\.value$/.test(path) ? "Value" : /^about\.journey\.stats\.\d+\.label$/.test(path) ? "Heading" : /^about\.journey\.stats\.\d+\.caption$/.test(path) ? "Caption" : path === "about.journey.heading" ? "Journey section heading" : path === "about.services.heading" ? "Support section heading" : /^about\.services\.items\.\d+\.title$/.test(path) ? "Service heading" : /^about\.services\.items\.\d+\.description$/.test(path) ? "Service description" : /^statistics\.items\.\d+\.value$/.test(path) ? "Statistics Value" : /^statistics\.items\.\d+\.label$/.test(path) ? "Statistics Label" : path === "about.design.heroHeading" ? "Banner heading" : path === "about.design.heroDescription" ? "Banner subtitle" : path === "about.text" ? "Description" : path === "about.design.homeButtonUrl" ? "Dealer Google Search / Business link" : name === "newStyle" ? "Show new product style" : name === "productModel" ? "Product model / series" : /url$/i.test(name)
     ? title(name.replace(/url$/i, "link"))
     : title(name);
   const id = "field-" + path;
@@ -392,6 +394,7 @@ export function Fields({
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
+      {path === "dealerContact.directionsUrl" && <small>Paste the Google Maps embed URL from Share → Embed a map (the iframe src link).</small>}
       {typeof template === "boolean" ? (
         <input
           id={id}
@@ -405,7 +408,7 @@ export function Fields({
           type="number"
           min={/^about\.reviews\.items\./.test(path) ? 1 : 0}
           max={name === "latitude" ? 90 : name === "longitude" ? 180 : name === "rating" && path.startsWith("about.reviews") ? 5 : 1000000}
-          step={path === "about.reviews.rating" ? 0.1 : ["latitude", "longitude"].includes(name) ? "any" : 1}
+          step={/^about\.reviews\.items\.\d+\.rating$/.test(path) ? 0.5 : path === "about.reviews.rating" ? 0.1 : ["latitude", "longitude"].includes(name) ? "any" : 1}
           value={value}
           onChange={(e) => onChange(Number(e.target.value))}
         />

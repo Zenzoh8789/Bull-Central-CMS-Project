@@ -1,6 +1,6 @@
 import defaultContent from "@bull/content";
 import { DealerStateMap } from "../../components/DealerStateMap/DealerStateMap";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   MapPin,
   Phone,
@@ -15,10 +15,29 @@ import {
   CalendarDays,
   ArrowRight,
   ChevronDown,
+  Quote,
 } from "lucide-react";
 import { useContent } from "../../services/useContent";
 import { useDealerNetworkQuery, useSiteQuery } from "../../services/siteApi";
 import "./AboutPage.css";
+import "./AboutReviews.css";
+
+function ReviewText({ text, name, onRead }: { text: string; name: string; onRead: () => void }) {
+  const textRef = useRef<HTMLSpanElement>(null);
+  const [truncated, setTruncated] = useState(false);
+  useEffect(() => {
+    const element = textRef.current;
+    if (!element) return;
+    const measure = () => setTruncated(element.scrollHeight > element.clientHeight + 1);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    let active = true;
+    document.fonts.ready.then(() => { if (active) measure(); });
+    return () => { active = false; observer.disconnect(); };
+  }, [text]);
+  return <div className="about-review-read"><span ref={textRef} className="about-customer-review-text">{text}</span>{truncated && <button type="button" className="about-review-read-label" aria-label={`Read full review by ${name}`} onClick={onRead}>Read full review</button>}</div>;
+}
 
 function Stars({ rating }: { rating: number }) {
   return (
@@ -48,10 +67,16 @@ export function AboutPage() {
     skip: !a?.enabled || !a?.network?.enabled,
   });
   const [selected, setSelected] = useState<number | string | null>(null);
+  const [openReview, setOpenReview] = useState<any>(null);
+  const reviewDialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (openReview && !reviewDialog.current?.open) reviewDialog.current?.showModal();
+  }, [openReview]);
   if (!a?.enabled) return null;
   const journey = a.journey;
   const services = a.services;
   const reviews = a.reviews;
+  const writeReviewUrl = reviews?.reviewUrl || "";
   const locations = network.data || [];
   const current = locations.find((d) => d.id === selected) || locations[0];
   const serviceIcons = [Construction, Coins, Wrench, Landmark];
@@ -216,10 +241,12 @@ export function AboutPage() {
                 aria-live="polite"
                 aria-atomic="true"
               >
-                {(current ? [current] : []).map((d) => (
+                {locations.map((d) => (
                   <article
                     key={d.id}
-                    className={`about-location${(d.dealerId === site?.dealer.id ? " is-current" : "") + (d.id === current?.id ? " is-selected" : "")}`}
+                    aria-hidden={d.id !== current?.id}
+                    inert={d.id !== current?.id}
+                    className={`about-location${(d.dealerId === site?.dealer.id ? " is-current" : "") + (d.id === current?.id ? " is-selected" : " is-inactive")}`}
                   >
                     {d.dealerId === site?.dealer.id && (
                       <span className="about-current">
@@ -243,6 +270,7 @@ export function AboutPage() {
                         {d.phone}
                       </a>
                     )}
+                    {d.phone2 && <a href={`tel:${d.phone2.replace(/[^+\d]/g, "")}`}><Phone size={15} />{d.phone2}</a>}
                     {d.email && (
                       <a href={`mailto:${d.email}`}>
                         <Mail size={15} />
@@ -250,14 +278,9 @@ export function AboutPage() {
                       </a>
                     )}
                     <div className="about-location-actions">
-                      {d.address && (
+                      {d.directionsUrl && (
                         <a
-                          href={
-                            d.directionsUrl &&
-                            d.directionsUrl !== "https://www.google.com/maps"
-                              ? d.directionsUrl
-                              : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([d.name, d.address, d.district, d.state].filter(Boolean).join(", "))}`
-                          }
+                          href={d.directionsUrl}
                           {...external}
                           className="about-button"
                         >
@@ -265,18 +288,9 @@ export function AboutPage() {
                           <ArrowRight size={16} />
                         </a>
                       )}
-                      {(d.phone || d.email) && (
-                        <a
-                          className="about-contact-button"
-                          href={
-                            d.phone
-                              ? `tel:${d.phone.replace(/[^+\d]/g, "")}`
-                              : `mailto:${d.email}`
-                          }
-                        >
-                          {design.contactLabel}
-                        </a>
-                      )}
+                      <a className="about-contact-button" href="/contact#send-enquiry">
+                        {design.contactLabel || "Contact dealer"}
+                      </a>
                     </div>
                   </article>
                 ))}
@@ -294,74 +308,46 @@ export function AboutPage() {
         </section>
       )}
       {reviews?.enabled &&
-        (reviews.items.length > 0 ||
-          reviews.reviewUrl ||
-          reviews.viewAllUrl) && (
+        (reviews.items.length > 0 || writeReviewUrl) && (
           <section className="about-review-section">
-            <div className="about-width about-section">
-              <h2>{reviews.heading}</h2>
-              {reviews.rating > 0 && (
-                <div className="about-rating">
-                  <Stars rating={reviews.rating} />
-                  <strong>{reviews.rating.toFixed(1)}</strong>
+            <div className="about-width about-customer-reviews">
+              <header className="about-customer-heading">
+                <h2>{reviews.heading || "What our customers say"}</h2>
+                <span aria-hidden="true" />
+              </header>
+              <div className="about-customer-toolbar">
+                <div className="about-customer-summary">
+                  <svg className="about-google-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.23c0-.71-.06-1.39-.18-2.05H12v3.88h5.38a4.6 4.6 0 0 1-2 3.02v2.51h3.24c1.89-1.74 2.98-4.3 2.98-7.36Z"/><path fill="#34A853" d="M12 22c2.7 0 4.96-.9 6.62-2.41l-3.24-2.51c-.9.6-2.04.96-3.38.96-2.6 0-4.8-1.76-5.59-4.13H3.07v2.59A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.41 13.91A6 6 0 0 1 6.1 12c0-.66.11-1.3.31-1.91V7.5H3.07A10 10 0 0 0 2 12c0 1.61.39 3.14 1.07 4.5l3.34-2.59Z"/><path fill="#EA4335" d="M12 5.96c1.47 0 2.79.5 3.82 1.49l2.87-2.87A9.6 9.6 0 0 0 12 2a10 10 0 0 0-8.93 5.5l3.34 2.59C7.2 7.72 9.4 5.96 12 5.96Z"/></svg>
+                  <div><p>Customer reviews</p>{reviews.rating > 0 && <div className="about-customer-rating"><strong>{reviews.rating.toFixed(1)}</strong><Stars rating={reviews.rating} /></div>}</div>
                 </div>
-              )}
-              <div className="about-reviews">
-                {reviews.items.map((r: any, i: number) => (
-                  <article key={i}>
-                    <div>
-                      <h3>{r.name}</h3>
-                      <p>
-                        Posted on:{" "}
-                        <time dateTime={r.date}>
-                          {new Date(r.date + "T00:00:00").toLocaleDateString(
-                            "en-GB",
-                          )}
-                        </time>
-                      </p>
-                      <div className="about-rating">
-                        <span>Rated</span>
-                        <Stars rating={r.rating} />
-                        <span>{r.rating}</span>
-                      </div>
-                    </div>
-                    <p>{r.text}</p>
-                  </article>
-                ))}
+                <div className="about-customer-links">
+
+                  {writeReviewUrl && <a className="about-customer-write" href={writeReviewUrl} {...external}>Write a review</a>}
+                </div>
               </div>
-              <div className="about-review-actions">
-                {reviews.reviewUrl && (
-                  <a
-                    className="about-button"
-                    href={reviews.reviewUrl}
-                    {...external}
-                  >
-                    Submit a Review
-                    <ArrowUpRight size={18} />
-                  </a>
-                )}
-                {reviews.viewAllUrl && (
-                  <a href={reviews.viewAllUrl} {...external}>
-                    View All
-                  </a>
-                )}
-              </div>
+              {reviews.items.length > 0 ? <div className="about-customer-list" aria-label="Customer reviews">
+
+                <div className="about-customer-cards" role="region" aria-label="Customer reviews carousel" aria-roledescription="carousel" tabIndex={0}>
+                  {reviews.items.map((r: any, i: number) => <article className="about-customer-card" key={i}>
+                    {r.reviewUrl && <a className="about-review-external" href={r.reviewUrl} {...external} aria-label={`Open Google review link for ${r.name}`}><ArrowUpRight size={20} aria-hidden="true" /></a>}
+                    <div className="about-review-avatar" aria-hidden="true">{String(r.name || "Customer").trim().split(/\s+/).map((word: string) => word[0]).slice(0, 2).join("")}</div>
+                    <Quote className="about-review-quote" size={30} aria-hidden="true" />
+                    <Stars rating={r.rating} />
+                    <ReviewText text={r.text} name={r.name} onRead={() => setOpenReview(r)} />
+                    <div className="about-review-author"><h3>{r.name}</h3>{r.date && <time dateTime={r.date}>{new Date(r.date + "T00:00:00").toLocaleDateString("en-GB")}</time>}</div>
+
+                  </article>)}
+                </div>
+
+              </div> : <p className="about-customer-empty">Customer reviews will appear here once added.</p>}
             </div>
+
+            <dialog ref={reviewDialog} className="about-review-dialog" aria-labelledby="full-review-title" onClose={() => setOpenReview(null)} onCancel={() => setOpenReview(null)}>
+              <button type="button" className="about-review-close" aria-label="Close full review" onClick={() => reviewDialog.current?.close()}>×</button>
+              {openReview && <><h3 id="full-review-title">{openReview.name}</h3><Stars rating={openReview.rating} /><p>{openReview.text}</p></>}
+            </dialog>
           </section>
         )}
-      {design.ctaEnabled && (
-        <section className="about-cta">
-          <div className="about-width">
-            <h2>{design.ctaHeading}</h2>
-            {design.ctaButtonUrl && (
-              <a className="about-button" href={design.ctaButtonUrl}>
-                {design.ctaButtonLabel}
-                <ArrowRight size={18} />
-              </a>
-            )}
-          </div>
-        </section>
-      )}
     </div>
   );
 }

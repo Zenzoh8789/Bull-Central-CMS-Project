@@ -978,3 +978,5 @@
 .contact-page .social-link.social-linkedin { color: #0a66c2; }
 .contact-page .social-link.social-linkedin:hover { color: #fff; background: #0a66c2; border-color: #0a66c2; }
 .contact-page .social-links a:focus-visible { outline: 2px solid #ffb21c; outline-offset: 3px; }
+
+#send-enquiry { scroll-margin-top: calc(var(--header-height, 90px) + 20px); }

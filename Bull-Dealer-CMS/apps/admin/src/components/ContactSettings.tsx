@@ -1,8 +1,8 @@
 import { Fields } from "./Fields";
 import { MediaField } from "./MediaField";
 
-export function ContactSettings({ section, value, template, media, onChange, onUploadingChange }: {
-  section: string; value: any; template: any; media: any[];
+export function ContactSettings({ section, dealer, value, template, media, onChange, onUploadingChange }: {
+  dealer?: any; section: string; value: any; template: any; media: any[];
   onChange: (value: any) => void; onUploadingChange: (busy: boolean) => void;
 }) {
   const shared = { media, onUploadingChange };
@@ -18,11 +18,18 @@ export function ContactSettings({ section, value, template, media, onChange, onU
     </section></div>
   );
   if (section === "locations") {
-    return <div className="purpose-editor"><section className="editor-card">
-      <h3>Dealer branches</h3>
-      <p className="notice">Add each branch under this dealer. Enter its district and state, address and contact details. Save and publish to show all enabled branches on the About page. Latitude and longitude are optional for exact map pins.</p>
-      <Fields {...shared} path="locations" value={value} template={{ enabled: true, items: [{ enabled: true, title: "", name: "", state: "", district: "", address: "", phone: "", email: "", mapUrl: "", latitude: 0, longitude: 0 }] }} onChange={onChange} />
-    </section></div>;
+    const main = value.items?.[0] || {};
+    const branches = (value.items || []).slice(1);
+    return <div className="purpose-editor">
+      <section className="editor-card">
+        <h3>Dealer location</h3>
+        <Fields {...shared} path="locations.main" value={main} template={{ name: "", state: "", district: "", address: "", mapUrl: "" }} onChange={next => onChange({ ...value, items: [{ ...main, ...next }, ...branches] })} />
+      </section>
+      <section className="editor-card">
+        <h3>Sub branches</h3>
+        <Fields {...shared} path="locations.items" value={branches} template={[{ enabled: true, title: "", name: "", state: "", district: "", address: "", phone: "", phone2: "", email: "", mapUrl: "" }]} onChange={items => onChange({ ...value, items: [main, ...items] })} />
+      </section>
+    </div>;
   }
   return <div className="purpose-editor"><section className="editor-card">
     <h3>Follow us</h3>

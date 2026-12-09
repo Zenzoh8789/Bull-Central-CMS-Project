@@ -91,6 +91,10 @@ export function SectionEditor({
         ...(!custom && dealer ? { name: dealer.name, address: dealer.address, phone: dealer.phone, email: dealer.email } : {}),
       }];
     }
+    if (section === "locations" && initial && dealer) {
+      const first = initial.items?.[0] || definition.defaultValue.items[0];
+      initial.items = [{ ...first, name: first.name || dealer.name, state: first.state || mediaState, district: first.district || dealer.district || "", address: first.address || dealer.address || "" }, ...(initial.items || []).slice(1)];
+    }
     docRef.current = initial;
     setDoc(initial);
     setRevision(draft?.revision || 0);
@@ -220,6 +224,7 @@ export function SectionEditor({
               ) : (
                 <SectionFields
                   section={section}
+                  dealer={dealer}
                   variant={variant}
                   value={doc}
                   template={normalizeEditorSection(
