@@ -372,10 +372,12 @@ export function validateSection(key: string, value: unknown) {
 
       if (
         !Array.isArray(item.images) ||
-        item.images.length < 1 ||
-        item.images.length > 3
+        item.images.length > 3 ||
+        (item.enabled !== false && item.images.length < 1)
       ) {
-        throw new BadRequestException("Choose between 1 and 3 banner images");
+        throw new BadRequestException(
+          "Choose between 1 and 3 banner images"
+        );
       }
 
       for (const image of item.images) {

@@ -112,48 +112,73 @@ export function BannerEditor({
     }
   };
   const save = async () => {
-    if (!editing || lock.current) return;
-    const internalTitle =
-      String(editing.item.title || editing.item.alt || "Banner").trim() ||
-      "Banner";
-    const item = {
-      ...editing.item,
-      title: internalTitle.slice(0, 200),
-    };
-    if (!item.images.length || item.images.length > 3) {
-      setError("Choose between 1 and 3 images.");
-      return;
-    }
-    if (!item.states.length) {
-      setError("Select All States or at least one state or UT.");
-      return;
-    }
-    if (indianStates.every((state) => item.states.includes(state)))
-      item.states = ["ALL"];
+  if (!editing || lock.current) return;
 
-    // One CMS item retains its images, audience and status when edited.
-    item.image = item.images[0];
-    item.alt = item.title;
-    const items = [...doc.items];
-    if (editing.index === doc.items.length) items.push(item);
-    else items[editing.index] = item;
-    setError("");
-    lock.current = true;
-    setBusy(true);
-    try {
-      onChange({ ...doc, items });
-      if (!persist) throw new Error("The editor is not ready to save.");
-      await persist();
-      dirty.current = false;
-      setEditing(null);
-    } catch (e) {
-      onChange(doc);
-      setError(errorText(e));
-    } finally {
-      lock.current = false;
-      setBusy(false);
-    }
+  const internalTitle =
+    String(editing.item.title || editing.item.alt || "Banner").trim() ||
+    "Banner";
+
+  const item = {
+    ...editing.item,
+    title: internalTitle.slice(0, 200),
   };
+
+  if (
+    item.images.length > 3 ||
+    (item.enabled !== false && item.images.length < 1)
+  ) {
+    setError("Choose between 1 and 3 images.");
+    return;
+  }
+
+  if (!item.states.length) {
+    setError("Select All States or at least one state or UT.");
+    return;
+  }
+
+  if (indianStates.every((state) => item.states.includes(state))) {
+    item.states = ["ALL"];
+  }
+
+  item.image = item.images[0] || "";
+  item.alt = item.title;
+
+  const items = doc.items.map((banner: BannerItem) => ({
+    ...banner,
+    enabled: banner.images.length > 0
+      ? banner.enabled
+      : false,
+  }));
+
+  if (editing.index === doc.items.length) {
+    items.push(item);
+  } else {
+    items[editing.index] = item;
+  }
+
+  setError("");
+  lock.current = true;
+  setBusy(true);
+
+  try {
+    onChange({ ...doc, items });
+
+    if (!persist) {
+      throw new Error("The editor is not ready to save.");
+    }
+
+    await persist();
+
+    dirty.current = false;
+    setEditing(null);
+  } catch (e) {
+    onChange(doc);
+    setError(errorText(e));
+  } finally {
+    lock.current = false;
+    setBusy(false);
+  }
+};
   return (
     <div className="banner-manager">
       <div className="array-title">
@@ -228,9 +253,14 @@ export function BannerEditor({
                         try {
                           onChange({
                             ...doc,
-                            items: doc.items.filter(
-                              (_: BannerItem, i: number) => i !== index,
-                            ),
+                           items: doc.items
+                            .filter((_: BannerItem, i: number) => i !== index)
+                            .map((banner: BannerItem) => ({
+                              ...banner,
+                              enabled: banner.images.length > 0
+                                ? banner.enabled
+                                : false,
+                            })),
                           });
                           if (!persist)
                             throw new Error("The editor is not ready to save.");
